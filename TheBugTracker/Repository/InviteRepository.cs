@@ -3,7 +3,9 @@ using TheBugTracker.Client;
 using TheBugTracker.Models;
 using TheBugTracker.Interfaces;
 using TheBugTracker.Client.Enums;
+using TheBugTracker.Client.Helpers;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity.UI.Services;
 
@@ -14,11 +16,15 @@ namespace TheBugTracker.Repository
         private readonly IDbContextFactory<ApplicationDbContext> _contextFactory;
         private readonly IEmailSender _emailSender;
         private readonly IDataProtector _protector;
+        private readonly ICompanyRepository _companyRepository;
+        private readonly IUserClaimsPrincipalFactory<ApplicationUser> _claimsFactory;
 
         public InviteRepository(IDbContextFactory<ApplicationDbContext> contextFactory,
                                 IEmailSender emailSender,
                                 IDataProtectionProvider protectionProvider,
-                                IConfiguration config)
+                                IConfiguration config,
+                                ICompanyRepository companyRepository,
+                                IUserClaimsPrincipalFactory<ApplicationUser> claimsFactory)
         {
             _contextFactory = contextFactory;
             _emailSender = emailSender;
@@ -27,6 +33,8 @@ namespace TheBugTracker.Repository
                 ?? throw new ApplicationException("InviteProtectionKey not found in configuration!");
 
             _protector = protectionProvider.CreateProtector(protectionPurpose);
+            _companyRepository = companyRepository;
+            _claimsFactory = claimsFactory;
         }
 
         public async Task<IEnumerable<Invite>> GetInvitesAsync(UserInfo userInfo)
@@ -248,6 +256,28 @@ namespace TheBugTracker.Repository
                 invite.JoinDate = DateTimeOffset.UtcNow;
                 invite.InviteeId = invitee.Id;
                 invite.IsValid = false;
+
+                // Get invitee's user info
+                var claims = await _claimsFactory.CreateAsync(invitee);
+                var userInfo = UserInfoHelper.GetUserInfo(claims)!;
+
+                // Notify admins
+                IEnumerable<ApplicationUser> admins = await _companyRepository.GetUsersInRoleAsync(Role.Admin, userInfo);
+
+                foreach (ApplicationUser admin in admins)
+                {
+                    var notification = new Notification
+                    {
+                        Title = "Invite Accepted",
+                        Message = $"{invitee.FirstName} {invitee.LastName} has accepted their invitation to join the company and registered their account",
+                        RecipientId = admin.Id,
+                        SenderId = invitee.Id,
+                        Created = DateTimeOffset.UtcNow,
+                        Type = NotificationType.Company
+                    };
+
+                    context.Notifications.Add(notification);
+                }
 
                 await context.SaveChangesAsync();
             }
