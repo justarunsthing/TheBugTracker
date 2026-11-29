@@ -5,6 +5,7 @@ using TheBugTracker.Interfaces;
 using TheBugTracker.Client.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using TheBugTracker.Client.Extensions;
 
 namespace TheBugTracker.Repository
 {
@@ -108,6 +109,21 @@ namespace TheBugTracker.Repository
                 {
                     throw new ApplicationException(string.Join(", ", removedResult.Errors.Select(e => e.Description)));
                 }
+
+                var notification = new Notification
+                {
+                    Title = "Role Changed",
+                    Message = $"You have been assigned to the role of {newRole.GetDisplayName()}",
+                    RecipientId = userId,
+                    SenderId = userInfo.UserId,
+                    Created = DateTimeOffset.UtcNow,
+                    Type = NotificationType.Company
+                };
+
+                await using ApplicationDbContext context = contextFactory.CreateDbContext();
+                context.Notifications.Add(notification);
+
+                await context.SaveChangesAsync();
             }
             catch (Exception ex)
             {
