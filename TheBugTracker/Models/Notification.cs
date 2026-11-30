@@ -1,5 +1,6 @@
 ﻿using TheBugTracker.Client.Enums;
 using System.ComponentModel.DataAnnotations;
+using TheBugTracker.Client.Models;
 
 namespace TheBugTracker.Models
 {
@@ -38,5 +39,29 @@ namespace TheBugTracker.Models
         [Required]
         public string? SenderId { get; set; }
         public virtual ApplicationUser? Sender { get; set; }
+    }
+
+    public static class NotificationExtensions
+    {
+        public static NotificationDTO ToDTO(this Notification notification)
+        {
+            NotificationDTO dto = new()
+            {
+                Id = notification.Id,
+                Title = notification.Title!,
+                Message = notification.Message!,
+                Created = notification.Created,
+                Type = notification.Type,
+                HasBeenViewed = notification.HasBeenViewed,
+                TicketId = notification.TicketId,
+                Ticket = notification.Ticket?.ToDTO(),
+                ProjectId = notification.ProjectId,
+                Project = notification.Project?.ToDTO(),
+                SenderId = notification.SenderId!,
+                Sender = notification.Sender?.ToDTO()
+            };
+
+            return dto;
+        }
     }
 }
