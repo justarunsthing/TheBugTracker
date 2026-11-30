@@ -1,14 +1,22 @@
-﻿using TheBugTracker.Client;
+﻿using TheBugTracker.Data;
+using TheBugTracker.Client;
 using TheBugTracker.Models;
 using TheBugTracker.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace TheBugTracker.Repository
 {
-    public class NotificationRepository : INotificationRepository
+    public class NotificationRepository(IDbContextFactory<ApplicationDbContext> contextFactory) : INotificationRepository
     {
-        public Task<IEnumerable<Notification>> GetAllNotificationsAsync(UserInfo userInfo)
+        public async Task<IEnumerable<Notification>> GetAllNotificationsAsync(UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            await using ApplicationDbContext context = contextFactory.CreateDbContext();
+
+            List<Notification> notifications = await context.Notifications
+                .Where(n => n.RecipientId == userInfo.UserId)
+                .ToListAsync();
+
+            return notifications;
         }
     }
 }
