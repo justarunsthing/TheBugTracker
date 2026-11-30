@@ -142,6 +142,9 @@ builder.Services.AddScoped<ITicketDTOService, TicketDTOService>();
 builder.Services.AddScoped<IInviteRepository, InviteRepository>();
 builder.Services.AddScoped<IInviteDTOService, InviteDTOService>();
 
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+builder.Services.AddScoped<INotificationDTOService, NotificationDTOService>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
