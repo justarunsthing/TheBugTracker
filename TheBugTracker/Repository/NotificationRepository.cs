@@ -18,5 +18,15 @@ namespace TheBugTracker.Repository
 
             return notifications;
         }
+
+        public Task<IEnumerable<Notification>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> GetUnreadCountAsync(UserInfo userInfo)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

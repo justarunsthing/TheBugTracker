@@ -7,5 +7,16 @@ namespace TheBugTracker.Client.Interfaces
         /// <param name="userInfo">The claims of the current user</param>
         /// <returns>All of a user's notifications</returns>
         Task<IEnumerable<NotificationDTO>> GetAllNotificationsAsync(UserInfo userInfo);
+
+        /// <summary>
+        /// Get a limited number of the latest notifications for a user
+        /// </summary>
+        /// <param name="count">The maximum number of notifications to retrieve</param>
+        /// <param name="userInfo">The claims of the current user</param>
+        Task<IEnumerable<NotificationDTO>> GetLatestNotificationsAsync(int count, UserInfo userInfo);
+
+        /// <param name="userInfo">The claims of the current user</param>
+        /// <returns>The number of unread notifications for the user</returns>
+        Task<int> GetUnreadCountAsync(UserInfo userInfo);
     }
 }
