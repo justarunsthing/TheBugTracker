@@ -19,9 +19,18 @@ namespace TheBugTracker.Repository
             return notifications;
         }
 
-        public Task<IEnumerable<Notification>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
+        public async Task<IEnumerable<Notification>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            await using ApplicationDbContext context = contextFactory.CreateDbContext();
+
+            List<Notification> notifications = await context.Notifications
+                .Where(n => n.RecipientId == userInfo.UserId)
+                .OrderBy(n => n.HasBeenViewed) // order the unread notifications first
+                .ThenByDescending(n => n.Created) // then order the most recent first
+                .Take(count)
+                .ToListAsync();
+
+            return notifications;
         }
 
         public Task<int> GetUnreadCountAsync(UserInfo userInfo)
