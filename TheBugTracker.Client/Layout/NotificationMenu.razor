@@ -1,20 +1,41 @@
-﻿<MudMenu Icon="@Icons.Material.Filled.Notifications"
-         Color="Color.Inherit"
-         AnchorOrigin="Origin.BottomLeft"
-         TransformOrigin="Origin.TopRight"
-         Size="Size.Small"
-         Dense>
+﻿<MudBadge Color="Color.Error"
+          Visible="unreadCount > 0"
+          Content="@unreadCount"
+          Max="99"
+          Origin="Origin.TopRight"
+          Overlap>
 
-    <MudMenuItem Disabled>
-        <div class="py-5 text-center">
-            <MudText Typo="Typo.button" 
-                     Color="Color.Tertiary">
-                No new notifications
-            </MudText>
-        </div>
-    </MudMenuItem>
-</MudMenu>
+    <MudMenu Icon="@Icons.Material.Filled.Notifications"
+             Color="Color.Inherit"
+             AnchorOrigin="Origin.BottomLeft"
+             TransformOrigin="Origin.TopRight"
+             Size="Size.Small"
+             Dense>
+    
+        @if (Notifications.Any())
+        {
+        
+        }
+        else
+        {
+            <MudMenuItem Disabled>
+                <div class="py-5 text-center">
+                    <MudText Typo="Typo.button"
+                             Color="Color.Tertiary">
+                        No new notifications
+                    </MudText>
+                </div>
+            </MudMenuItem>
+        }
+
+        <MudMenuItem Class="text-center py-3"
+                     Href="/notifications">
+            View All
+        </MudMenuItem>
+    </MudMenu>
+</MudBadge>
 
 @code {
-
+    private IEnumerable<NotificationDTO> Notifications = [];
+    private int unreadCount = 0;
 }
