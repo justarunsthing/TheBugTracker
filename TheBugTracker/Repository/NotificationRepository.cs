@@ -33,9 +33,15 @@ namespace TheBugTracker.Repository
             return notifications;
         }
 
-        public Task<int> GetUnreadCountAsync(UserInfo userInfo)
+        public async Task<int> GetUnreadCountAsync(UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            await using ApplicationDbContext context = contextFactory.CreateDbContext();
+
+            int count = await context.Notifications
+                .Where(n => n.RecipientId == userInfo.UserId && n.HasBeenViewed == false)
+                .CountAsync();
+
+            return count;
         }
     }
 }
