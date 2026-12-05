@@ -21,9 +21,11 @@ namespace TheBugTracker.Services
             throw new NotImplementedException();
         }
 
-        public Task<int> GetUnreadCountAsync(UserInfo userInfo)
+        public async Task<int> GetUnreadCountAsync(UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            int count = await repository.GetUnreadCountAsync(userInfo);
+
+            return count;
         }
     }
 }
