@@ -16,9 +16,12 @@ namespace TheBugTracker.Services
             return dtos;
         }
 
-        public Task<IEnumerable<NotificationDTO>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
+        public async Task<IEnumerable<NotificationDTO>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            var notifications = await repository.GetLatestNotificationsAsync(count, userInfo);
+            var dtos = notifications.Select(n => n.ToDTO());
+
+            return dtos;
         }
 
         public async Task<int> GetUnreadCountAsync(UserInfo userInfo)
