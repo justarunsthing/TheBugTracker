@@ -1,0 +1,88 @@
+﻿@if (Notification is not null)
+{
+    <MudMenuItem Style="max-width: min(480px, 90vw)">
+        <div class="d-flex align-center gap-3">
+            <MudIcon Icon="@icon"
+                     Color="@color"
+                     Size="Size.Large"
+                     Class="mt-1" />
+
+            <div class="vstack gap-1">
+                <div class="hstack gap-2">
+                    @* Title *@
+                    <MudText Typo="Typo.body1"
+                             Class="fw-bold">
+                        @Notification.Title
+                    </MudText>
+
+                    <MudBadge Dot
+                              Visible="Notification.HasBeenViewed == false"
+                              Color="Color.Error"
+                              Origin="Origin.CenterCenter" />
+                </div>
+
+                @* Message *@
+                <MudText Typo="Typo.body2">
+                    @Notification.Message
+                </MudText>
+
+                @* User/date *@
+                <div class="hstack gap-2">
+                    @if (Notification.Sender is not null)
+                    {
+                        <UserChip User="Notification.Sender" />
+                    }
+
+                    <MudText Typo="Typo.subtitle2">
+                        @Notification.Created.ToString("g")
+                    </MudText>
+                </div>
+
+                @* View/mark as read *@
+                <div class="hstack gap-2">
+                    <MudButton Size="Size.Small"
+                               Color="Color.Primary"
+                               Variant="Variant.Filled"
+                               StartIcon="@Icons.Material.Filled.Visibility">
+                        View
+                    </MudButton>
+                    <MudButton Size="Size.Small"
+                               Variant="Variant.Filled"
+                               StartIcon="@Icons.Material.Filled.MarkEmailRead">
+                        Mark as Read
+                    </MudButton>
+                </div>
+            </div>
+        </div>
+    </MudMenuItem>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public NotificationDTO? Notification { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnViewAsync { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnReadAsync { get; set; }
+
+    private Color color = Color.Inherit;
+    private string icon = Icons.Material.Filled.CircleNotifications;
+
+    protected override void OnParametersSet()
+    {
+        if (Notification is null)
+        {
+            return;
+        }
+
+        (icon, color) = Notification.Type switch
+        {
+            NotificationType.Company => (Icons.Material.Filled.Business, Color.Primary),
+            NotificationType.Project => (Icons.Material.Filled.Folder, Color.Info),
+            NotificationType.Ticket => (Icons.Material.Filled.Assignment, Color.Success),
+            _ => (Icons.Material.Filled.CircleNotifications, Color.Inherit)
+        };
+    }
+}
