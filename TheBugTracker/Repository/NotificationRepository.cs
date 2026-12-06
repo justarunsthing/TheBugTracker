@@ -28,6 +28,7 @@ namespace TheBugTracker.Repository
                 .OrderBy(n => n.HasBeenViewed) // order the unread notifications first
                 .ThenByDescending(n => n.Created) // then order the most recent first
                 .Take(count)
+                .Include(n => n.Sender)
                 .ToListAsync();
 
             return notifications;
