@@ -1,5 +1,6 @@
 ﻿@inject INotificationDTOService NotificationService
 @inject ISnackbar Snackbar
+@inject NavigationManager Nav
 
 <MudBadge Color="Color.Error"
           Visible="unreadCount > 0"
@@ -20,7 +21,8 @@
             foreach (var notification in notifications)
             {
                 <NotificationMenuItem Notification="notification" 
-                                      OnRead="MarkNotificationAsReadAsync" />
+                                      OnRead="MarkNotificationAsReadAsync"
+                                      OnView="ViewNotificationAsync"/>
             }
         }
         else
@@ -88,6 +90,26 @@
                 Console.WriteLine(ex);
                 Snackbar.Add("Failed to load notifications!", Severity.Error);
             }
+        }
+    }
+
+    private async Task ViewNotificationAsync(int id)
+    {
+        var notification = notifications.FirstOrDefault(n => n.Id == id);
+
+        if (notification is not null && userInfo is not null)
+        {
+            await MarkNotificationAsReadAsync(id);
+
+            string url = notification.Type switch
+            {
+                NotificationType.Company => "company",
+                NotificationType.Project => $"/projects/{notification.ProjectId}",
+                NotificationType.Ticket => $"/tickets/{notification.TicketId}",
+                _ => "notifications"
+            };
+
+            Nav.NavigateTo(url);
         }
     }
 }
