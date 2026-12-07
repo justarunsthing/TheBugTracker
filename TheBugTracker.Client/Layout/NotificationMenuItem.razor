@@ -1,6 +1,7 @@
 ﻿@if (Notification is not null)
 {
-    <MudMenuItem Style="max-width: min(480px, 90vw)">
+    <MudMenuItem Style="max-width: min(480px, 90vw)"
+                 OnClick="HandleViewAsync">
         <div class="d-flex align-center gap-3">
             <MudIcon Icon="@icon"
                      Color="@color"
