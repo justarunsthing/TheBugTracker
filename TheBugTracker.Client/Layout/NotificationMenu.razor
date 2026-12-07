@@ -1,4 +1,6 @@
-﻿<MudBadge Color="Color.Error"
+﻿@inject INotificationDTOService NotificationService
+
+<MudBadge Color="Color.Error"
           Visible="unreadCount > 0"
           Content="@unreadCount"
           Max="99"
@@ -12,9 +14,12 @@
              Size="Size.Small"
              Dense>
     
-        @if (Notifications.Any())
+        @if (notifications.Any())
         {
-        
+            foreach (var notification in notifications)
+            {
+                <NotificationMenuItem Notification="notification" />
+            }
         }
         else
         {
@@ -36,6 +41,28 @@
 </MudBadge>
 
 @code {
-    private IEnumerable<NotificationDTO> Notifications = [];
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+    private UserInfo? userInfo;
+
+    private IEnumerable<NotificationDTO> notifications = [];
     private int unreadCount = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        userInfo = await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
+
+        if (userInfo is not null)
+        {
+            try
+            {
+                notifications = await NotificationService.GetLatestNotificationsAsync(2, userInfo);
+                unreadCount = await NotificationService.GetUnreadCountAsync(userInfo);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+            }
+        }
+    }
 }
