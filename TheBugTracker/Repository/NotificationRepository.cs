@@ -44,5 +44,21 @@ namespace TheBugTracker.Repository
 
             return count;
         }
+
+        public async Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo)
+        {
+            await using ApplicationDbContext context = contextFactory.CreateDbContext();
+
+            Notification? notification = await context.Notifications
+                .FirstOrDefaultAsync(n => n.Id == notificationId 
+                                          && n.RecipientId == userInfo.UserId
+                                          && !n.HasBeenViewed);
+
+            if (notification is not null)
+            {
+                notification.HasBeenViewed = true;
+                await context.SaveChangesAsync();
+            }
+        }
     }
 }
