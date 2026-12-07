@@ -1,4 +1,5 @@
 ﻿@inject INotificationDTOService NotificationService
+@inject ISnackbar Snackbar
 
 <MudBadge Color="Color.Error"
           Visible="unreadCount > 0"
@@ -18,7 +19,8 @@
         {
             foreach (var notification in notifications)
             {
-                <NotificationMenuItem Notification="notification" />
+                <NotificationMenuItem Notification="notification" 
+                                      OnRead="MarkNotificationAsReadAsync" />
             }
         }
         else
@@ -50,7 +52,29 @@
 
     protected override async Task OnInitializedAsync()
     {
-        userInfo = await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
+        await RefreshNotificationsAsync();
+    }
+
+    private async Task MarkNotificationAsReadAsync(int id)
+    {
+        if (userInfo is not null)
+        {
+            try
+            {
+                await NotificationService.MarkNotificationAsReadAsync(id, userInfo);
+                await RefreshNotificationsAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                Snackbar.Add("Failed to mark notification as read!", Severity.Error);
+            }
+        }
+    }
+
+    private async Task RefreshNotificationsAsync()
+    {
+        userInfo ??= await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
 
         if (userInfo is not null)
         {
@@ -62,6 +86,7 @@
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
+                Snackbar.Add("Failed to load notifications!", Severity.Error);
             }
         }
     }
