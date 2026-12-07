@@ -30,5 +30,10 @@ namespace TheBugTracker.Services
 
             return count;
         }
+
+        public async Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo)
+        {
+            await repository.MarkNotificationAsReadAsync(notificationId, userInfo);
+        }
     }
 }

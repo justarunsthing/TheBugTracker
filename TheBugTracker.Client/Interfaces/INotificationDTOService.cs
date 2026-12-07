@@ -18,5 +18,12 @@ namespace TheBugTracker.Client.Interfaces
         /// <param name="userInfo">The claims of the current user</param>
         /// <returns>The number of unread notifications for the user</returns>
         Task<int> GetUnreadCountAsync(UserInfo userInfo);
+
+        /// <summary>
+        /// Marks a specific notification as viewed
+        /// </summary>
+        /// <param name="notificationId">The Id of the notification</param>
+        /// <param name="userInfo">The claims of the current user</param>
+        Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo);
     }
 }
