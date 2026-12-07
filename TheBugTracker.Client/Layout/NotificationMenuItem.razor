@@ -43,12 +43,14 @@
                     <MudButton Size="Size.Small"
                                Color="Color.Primary"
                                Variant="Variant.Filled"
-                               StartIcon="@Icons.Material.Filled.Visibility">
+                               StartIcon="@Icons.Material.Filled.Visibility"
+                               OnClick="HandleViewAsync">
                         View
                     </MudButton>
                     <MudButton Size="Size.Small"
                                Variant="Variant.Filled"
-                               StartIcon="@Icons.Material.Filled.MarkEmailRead">
+                               StartIcon="@Icons.Material.Filled.MarkEmailRead"
+                               OnClick="HandleMarkAsReadAsync">
                         Mark as Read
                     </MudButton>
                 </div>
@@ -62,10 +64,10 @@
     public NotificationDTO? Notification { get; set; }
 
     [Parameter]
-    public EventCallback<int> OnViewAsync { get; set; }
+    public EventCallback<int> OnView { get; set; }
 
     [Parameter]
-    public EventCallback<int> OnReadAsync { get; set; }
+    public EventCallback<int> OnRead { get; set; }
 
     private Color color = Color.Inherit;
     private string icon = Icons.Material.Filled.CircleNotifications;
@@ -84,5 +86,21 @@
             NotificationType.Ticket => (Icons.Material.Filled.Assignment, Color.Success),
             _ => (Icons.Material.Filled.CircleNotifications, Color.Inherit)
         };
+    }
+
+    private async Task HandleViewAsync()
+    {
+        if (Notification is not null)
+        {
+            await OnView.InvokeAsync(Notification.Id);
+        }
+    }
+
+    private async Task HandleMarkAsReadAsync()
+    {
+        if (Notification is not null)
+        {
+            await OnRead.InvokeAsync(Notification.Id);
+        }
     }
 }
