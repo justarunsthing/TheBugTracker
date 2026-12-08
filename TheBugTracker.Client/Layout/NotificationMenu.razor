@@ -1,6 +1,7 @@
 ﻿@inject INotificationDTOService NotificationService
 @inject ISnackbar Snackbar
 @inject NavigationManager Nav
+@implements IDisposable
 
 <MudBadge Color="Color.Error"
           Visible="unreadCount > 0"
@@ -55,6 +56,7 @@
     protected override async Task OnInitializedAsync()
     {
         await RefreshNotificationsAsync();
+        Nav.LocationChanged += OnLocationChanged;
     }
 
     private async Task MarkNotificationAsReadAsync(int id)
@@ -91,6 +93,8 @@
                 Snackbar.Add("Failed to load notifications!", Severity.Error);
             }
         }
+
+        StateHasChanged();
     }
 
     private async Task ViewNotificationAsync(int id)
@@ -111,5 +115,15 @@
 
             Nav.NavigateTo(url);
         }
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        InvokeAsync(RefreshNotificationsAsync);
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
     }
 }
