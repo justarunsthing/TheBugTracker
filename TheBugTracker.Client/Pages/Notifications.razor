@@ -1,0 +1,48 @@
+﻿@page "/notifications"
+@attribute [Authorize]
+@inject INotificationDTOService NotificationService
+@inject ISnackbar Snackbar
+
+<PageTitle>Notifications | The Bug Tracker</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large"
+              Class="h-100">
+    <MudBreadcrumbs Items="_breadcrumbs" />
+
+    @if (isLoading)
+    {
+        <LoadingSpinner Message="Loading notifications..." />
+    }
+    else if (!notifications.Any())
+    {
+        <div class="d-flex justify-content-center align-items-center">
+            <MudText Typo="Typo.button"
+                     Color="Color.Tertiary">
+                You have no notifications
+            </MudText>
+        </div>
+    }
+    else
+    {
+        <MudPaper>
+            We have data!
+        </MudPaper>
+    }
+</MudContainer>
+
+    @code {
+    private static readonly List<BreadcrumbItem> _breadcrumbs = new()
+    {
+        new BreadcrumbItem("Home", href: "/"),
+        new BreadcrumbItem("Notifications", href: null, disabled: true)
+    };
+
+    private bool isLoading = true;
+    private IEnumerable<NotificationDTO> notifications = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(3000);
+        isLoading = false;
+    }
+}
