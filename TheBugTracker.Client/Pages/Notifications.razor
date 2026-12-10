@@ -25,7 +25,32 @@
     else
     {
         <MudPaper>
-            We have data!
+            <MudTabs>
+                <MudTabPanel Text="All">
+                    <MudList T="string" Dense>
+                        <MudToolBar Dense>
+                            <MudButton Class="ms-auto"
+                                       StartIcon="@Icons.Material.Filled.MarkEmailRead"
+                                       Size="Size.Small">
+                                Mark All As Read
+                            </MudButton>
+                        </MudToolBar>
+
+                        <MudDivider Light />
+
+                        @foreach (var notification in notifications)
+                        {
+                            <MudListItem>
+                                @notification.Message
+                            </MudListItem>
+                        }
+                    </MudList>
+                </MudTabPanel>
+                <MudTabPanel Text="Unread"></MudTabPanel>
+                <MudTabPanel Text="Projects"></MudTabPanel>
+                <MudTabPanel Text="Tickets"></MudTabPanel>
+                <MudTabPanel Text="Company"></MudTabPanel>
+            </MudTabs>
         </MudPaper>
     }
 </MudContainer>
