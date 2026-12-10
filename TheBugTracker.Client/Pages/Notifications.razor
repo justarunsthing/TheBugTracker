@@ -31,6 +31,10 @@
 </MudContainer>
 
     @code {
+    [CascadingParameter]
+    public Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+    private UserInfo? userInfo;
+
     private static readonly List<BreadcrumbItem> _breadcrumbs = new()
     {
         new BreadcrumbItem("Home", href: "/"),
@@ -42,7 +46,25 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(3000);
+        await RefreshNotificationsAsync();
         isLoading = false;
+    }
+
+    private async Task RefreshNotificationsAsync()
+    {
+        userInfo ??= await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
+
+        if (userInfo is not null)
+        {
+            try
+            {
+                notifications = await NotificationService.GetAllNotificationsAsync(userInfo);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                Snackbar.Add($"Failed to load notifications: {ex.Message}", Severity.Error);
+            }
+        }
     }
 }
