@@ -1,4 +1,6 @@
-﻿@if (Notification is not null)
+﻿@using TheBugTracker.Client.UI.Notifications
+
+@if (Notification is not null)
 {
     <MudMenuItem Style="max-width: min(480px, 90vw)"
                  OnClick="HandleViewAsync">
@@ -9,35 +11,7 @@
                      Class="mt-1" />
 
             <div class="vstack gap-1">
-                <div class="hstack gap-2">
-                    @* Title *@
-                    <MudText Typo="Typo.body1"
-                             Class="fw-bold">
-                        @Notification.Title
-                    </MudText>
-
-                    <MudBadge Dot
-                              Visible="Notification.HasBeenViewed == false"
-                              Color="Color.Error"
-                              Origin="Origin.CenterCenter" />
-                </div>
-
-                @* Message *@
-                <MudText Typo="Typo.body2">
-                    @Notification.Message
-                </MudText>
-
-                @* User/date *@
-                <div class="hstack gap-2">
-                    @if (Notification.Sender is not null)
-                    {
-                        <UserChip User="Notification.Sender" />
-                    }
-
-                    <MudText Typo="Typo.subtitle2">
-                        @Notification.Created.ToString("g")
-                    </MudText>
-                </div>
+                <NotificationDetails Notification="Notification" />
 
                 @* View/mark as read *@
                 <div class="hstack gap-2">
