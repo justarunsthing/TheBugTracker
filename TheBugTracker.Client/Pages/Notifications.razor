@@ -1,4 +1,5 @@
 ﻿@page "/notifications"
+@using TheBugTracker.Client.UI.Notifications
 @attribute [Authorize]
 @inject INotificationDTOService NotificationService
 @inject ISnackbar Snackbar
@@ -40,9 +41,8 @@
 
                         @foreach (var notification in notifications)
                         {
-                            <MudListItem>
-                                @notification.Message
-                            </MudListItem>
+                            <NotificationListItem Notification="notification" />
+                            <MudDivider Light />
                         }
                     </MudList>
                 </MudTabPanel>
