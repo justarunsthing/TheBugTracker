@@ -14,6 +14,9 @@ namespace TheBugTracker.Repository
 
             List<Notification> notifications = await context.Notifications
                 .Where(n => n.RecipientId == userInfo.UserId)
+                .Include(n => n.Sender)
+                .Include(n => n.Ticket)
+                .Include(n => n.Project)
                 .ToListAsync();
 
             return notifications;
