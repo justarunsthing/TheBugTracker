@@ -3,6 +3,7 @@
 @attribute [Authorize]
 @inject INotificationDTOService NotificationService
 @inject ISnackbar Snackbar
+@inject NavigationManager Nav
 
 <PageTitle>Notifications | The Bug Tracker</PageTitle>
 
@@ -39,9 +40,13 @@
 
                         <MudDivider Light />
 
-                        @foreach (var notification in notifications)
+                        @foreach (var notification in notifications.OrderByDescending(n => n.Created))
                         {
-                            <NotificationListItem Notification="notification" />
+                            <NotificationListItem @key="notification.Id"
+                                                  Notification="notification"
+                                                  OnView="ViewNotificationAsync"
+                                                  OnRead="MarkNotificationAsReadAsync"/>
+
                             <MudDivider Light DividerType="DividerType.Inset" />
                         }
                     </MudList>
@@ -90,6 +95,43 @@
                 Console.WriteLine(ex);
                 Snackbar.Add($"Failed to load notifications: {ex.Message}", Severity.Error);
             }
+        }
+    }
+    
+    private async Task MarkNotificationAsReadAsync(int id)
+    {
+        if (userInfo is not null)
+        {
+            try
+            {
+                await NotificationService.MarkNotificationAsReadAsync(id, userInfo);
+                await RefreshNotificationsAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                Snackbar.Add("Failed to mark notification as read!", Severity.Error);
+            }
+        }
+    }
+
+    private async Task ViewNotificationAsync(int id)
+    {
+        var notification = notifications.FirstOrDefault(n => n.Id == id);
+
+        if (notification is not null && userInfo is not null)
+        {
+            await MarkNotificationAsReadAsync(id);
+
+            string url = notification.Type switch
+            {
+                NotificationType.Company => "company",
+                NotificationType.Project => $"/projects/{notification.ProjectId}",
+                NotificationType.Ticket => $"/tickets/{notification.TicketId}",
+                _ => "notifications"
+            };
+
+            Nav.NavigateTo(url);
         }
     }
 }
