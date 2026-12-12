@@ -25,7 +25,8 @@
                     <MudButton Size="Size.Small"
                                Variant="Variant.Filled"
                                StartIcon="@Icons.Material.Filled.MarkEmailRead"
-                               OnClick="HandleMarkAsReadAsync">
+                               OnClick="HandleMarkAsReadAsync"
+                               Disabled="@Notification.HasBeenViewed">
                         Mark as Read
                     </MudButton>
                 </div>
