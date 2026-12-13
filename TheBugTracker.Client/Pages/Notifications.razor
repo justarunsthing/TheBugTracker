@@ -45,13 +45,15 @@
                             <NotificationListItem @key="notification.Id"
                                                   Notification="notification"
                                                   OnView="ViewNotificationAsync"
-                                                  OnRead="MarkNotificationAsReadAsync"/>
+                                                  OnRead="MarkNotificationAsReadAsync" />
 
                             <MudDivider Light DividerType="DividerType.Inset" />
                         }
                     </MudList>
                 </MudTabPanel>
-                <MudTabPanel Text="Unread">
+                <MudTabPanel Text="Unread"
+                             BadgeData="unreadCount > 0 ? unreadCount : null"
+                             BadgeColor="Color.Error">
                     @if (!unreadNotifications.Any())
                     {
                         <div class="d-flex justify-content-center align-items-center p-5">
@@ -94,7 +96,7 @@
     }
 </MudContainer>
 
-    @code {
+@code {
     [CascadingParameter]
     public Task<AuthenticationState> AuthStateTask { get; set; } = default!;
     private UserInfo? userInfo;
@@ -106,6 +108,7 @@
     };
 
     private bool isLoading = true;
+    private int unreadCount;
     private IEnumerable<NotificationDTO> notifications = [];
     private IEnumerable<NotificationDTO> unreadNotifications = [];
 
@@ -125,6 +128,7 @@
             {
                 notifications = await NotificationService.GetAllNotificationsAsync(userInfo);
                 unreadNotifications = notifications.Where(n => !n.HasBeenViewed);
+                unreadCount = unreadNotifications.Count();
             }
             catch (Exception ex)
             {
