@@ -51,7 +51,41 @@
                         }
                     </MudList>
                 </MudTabPanel>
-                <MudTabPanel Text="Unread"></MudTabPanel>
+                <MudTabPanel Text="Unread">
+                    @if (!unreadNotifications.Any())
+                    {
+                        <div class="d-flex justify-content-center align-items-center p-5">
+                            <MudText Typo="Typo.button"
+                                     Color="Color.Tertiary">
+                                No Unread Notifications
+                            </MudText>
+                        </div>
+                    }
+                    else
+                    {
+                        <MudList T="string" Dense>
+                            <MudToolBar Dense>
+                                <MudButton Class="ms-auto"
+                                           StartIcon="@Icons.Material.Filled.MarkEmailRead"
+                                           Size="Size.Small">
+                                    Mark All As Read
+                                </MudButton>
+                            </MudToolBar>
+
+                            <MudDivider Light />
+
+                            @foreach (var notification in unreadNotifications.OrderByDescending(n => n.Created))
+                            {
+                                <NotificationListItem @key="notification.Id"
+                                                      Notification="notification"
+                                                      OnView="ViewNotificationAsync"
+                                                      OnRead="MarkNotificationAsReadAsync" />
+
+                                <MudDivider Light DividerType="DividerType.Inset" />
+                            }
+                        </MudList>
+                    }
+                </MudTabPanel>
                 <MudTabPanel Text="Projects"></MudTabPanel>
                 <MudTabPanel Text="Tickets"></MudTabPanel>
                 <MudTabPanel Text="Company"></MudTabPanel>
@@ -73,6 +107,7 @@
 
     private bool isLoading = true;
     private IEnumerable<NotificationDTO> notifications = [];
+    private IEnumerable<NotificationDTO> unreadNotifications = [];
 
     protected override async Task OnInitializedAsync()
     {
@@ -89,6 +124,7 @@
             try
             {
                 notifications = await NotificationService.GetAllNotificationsAsync(userInfo);
+                unreadNotifications = notifications.Where(n => !n.HasBeenViewed);
             }
             catch (Exception ex)
             {
