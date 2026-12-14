@@ -88,7 +88,59 @@
                         </MudList>
                     }
                 </MudTabPanel>
-                <MudTabPanel Text="Projects"></MudTabPanel>
+                <MudTabPanel Text="Projects"
+                             BadgeData="unreadProjectCount > 0 ? unreadProjectCount : null"
+                             BadgeColor="Color.Error">
+
+                    @if (!projectNotifications.Any())
+                    {
+                        <div class="d-flex justify-content-center align-items-center p-5">
+                            <MudText Typo="Typo.button"
+                                     Color="Color.Tertiary">
+                                No Project Notifications
+                            </MudText>
+                        </div>
+                    }
+                    else
+                    {
+                        <MudList T="string" Dense>
+                            <MudToolBar Dense>
+                                <MudButton Class="ms-auto"
+                                           StartIcon="@Icons.Material.Filled.MarkEmailRead"
+                                           Size="Size.Small">
+                                    Mark All As Read
+                                </MudButton>
+                            </MudToolBar>
+
+                            <MudDivider Light />
+
+                            @foreach (IGrouping<int, NotificationDTO> group in projectNotifications.GroupBy(n => n.ProjectId ?? 0))
+                            {
+                                ProjectDTO? project = group.FirstOrDefault()?.Project;
+
+                                <MudListItem Expanded>
+                                    <ChildContent>
+                                        <MudText Typo="Typo.h6">
+                                            @(project?.Name ?? "Unknown")
+                                        </MudText>
+                                    </ChildContent>
+                                    <NestedList>
+                                        @foreach (NotificationDTO notification in group.OrderByDescending(n => n.Created))
+                                        {
+                                            <NotificationListItem @key="notification.Id"
+                                                                  Notification="notification"
+                                                                  OnView="ViewNotificationAsync"
+                                                                  OnRead="MarkNotificationAsReadAsync" />
+
+                                            <MudDivider Light DividerType="DividerType.Inset" />
+                                        }
+                                    </NestedList>
+                                </MudListItem>
+                            }
+                        </MudList>
+                    }
+
+                </MudTabPanel>
                 <MudTabPanel Text="Tickets"></MudTabPanel>
                 <MudTabPanel Text="Company"></MudTabPanel>
             </MudTabs>
