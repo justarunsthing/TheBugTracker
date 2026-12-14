@@ -117,12 +117,19 @@
                             @foreach (IGrouping<int, NotificationDTO> group in projectNotifications.GroupBy(n => n.ProjectId ?? 0))
                             {
                                 ProjectDTO? project = group.FirstOrDefault()?.Project;
+                                int groupUnreadCount = group.Count(n => !n.HasBeenViewed);
 
                                 <MudListItem Expanded>
                                     <ChildContent>
-                                        <MudText Typo="Typo.h6">
-                                            @(project?.Name ?? "Unknown")
-                                        </MudText>
+                                        <div class="hstack gap-3">
+                                            <MudText Typo="Typo.h6">
+                                                @(project?.Name ?? "Unknown")
+                                            </MudText>
+                                            <MudBadge Color="Color.Error"
+                                                      Content="groupUnreadCount"
+                                                      Visible="groupUnreadCount > 0"
+                                                      Origin="Origin.CenterCenter" />
+                                        </div>
                                     </ChildContent>
                                     <NestedList>
                                         @foreach (NotificationDTO notification in group.OrderByDescending(n => n.Created))
