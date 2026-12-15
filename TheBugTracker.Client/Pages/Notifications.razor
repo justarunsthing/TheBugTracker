@@ -148,7 +148,65 @@
                     }
 
                 </MudTabPanel>
-                <MudTabPanel Text="Tickets"></MudTabPanel>
+                <MudTabPanel Text="Tickets"
+                             BadgeData="unreadTicketCount > 0 ? unreadTicketCount : null"
+                             BadgeColor="Color.Error">
+
+                    @if (!ticketNotifications.Any())
+                    {
+                        <div class="d-flex justify-content-center align-items-center p-5">
+                            <MudText Typo="Typo.button"
+                                     Color="Color.Tertiary">
+                                No Ticket Notifications
+                            </MudText>
+                        </div>
+                    }
+                    else
+                    {
+                        <MudList T="string" Dense>
+                            <MudToolBar Dense>
+                                <MudButton Class="ms-auto"
+                                           StartIcon="@Icons.Material.Filled.MarkEmailRead"
+                                           Size="Size.Small">
+                                    Mark All As Read
+                                </MudButton>
+                            </MudToolBar>
+
+                            <MudDivider Light />
+
+                            @foreach (IGrouping<int, NotificationDTO> group in ticketNotifications.GroupBy(n => n.TicketId ?? 0))
+                            {
+                                TicketDTO? ticket = group.First().Ticket;
+                                int groupUnreadCount = group.Count(n => !n.HasBeenViewed);
+
+                                <MudListItem Expanded>
+                                    <ChildContent>
+                                        <div class="hstack gap-3">
+                                            <MudText Typo="Typo.h6">
+                                                @(ticket?.Title ?? "Unknown")
+                                            </MudText>
+                                            <MudBadge Color="Color.Error"
+                                                      Content="groupUnreadCount"
+                                                      Visible="groupUnreadCount > 0"
+                                                      Origin="Origin.CenterCenter" />
+                                        </div>
+                                    </ChildContent>
+                                    <NestedList>
+                                        @foreach (NotificationDTO notification in group.OrderByDescending(n => n.Created))
+                                        {
+                                            <NotificationListItem @key="notification.Id"
+                                                                  Notification="notification"
+                                                                  OnView="ViewNotificationAsync"
+                                                                  OnRead="MarkNotificationAsReadAsync" />
+
+                                            <MudDivider Light DividerType="DividerType.Inset" />
+                                        }
+                                    </NestedList>
+                                </MudListItem>
+                            }
+                        </MudList>
+                    }
+                </MudTabPanel>
                 <MudTabPanel Text="Company"></MudTabPanel>
             </MudTabs>
         </MudPaper>
