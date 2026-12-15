@@ -169,10 +169,12 @@
     private bool isLoading = true;
     private int unreadCount;
     private int unreadProjectCount;
+    private int unreadTicketCount;
 
     private IEnumerable<NotificationDTO> notifications = [];
     private IEnumerable<NotificationDTO> unreadNotifications = [];
     private IEnumerable<NotificationDTO> projectNotifications = [];
+    private IEnumerable<NotificationDTO> ticketNotifications = [];
 
     protected override async Task OnInitializedAsync()
     {
@@ -192,9 +194,11 @@
 
                 unreadNotifications = notifications.Where(n => !n.HasBeenViewed);
                 projectNotifications = notifications.Where(n => n.Type == NotificationType.Project);
+                ticketNotifications = notifications.Where(n => n.Type == NotificationType.Ticket);
 
                 unreadCount = unreadNotifications.Count();
                 unreadProjectCount = projectNotifications.Count(n => !n.HasBeenViewed);
+                unreadTicketCount = ticketNotifications.Count(n => !n.HasBeenViewed);
             }
             catch (Exception ex)
             {
