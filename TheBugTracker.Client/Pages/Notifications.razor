@@ -207,7 +207,44 @@
                         </MudList>
                     }
                 </MudTabPanel>
-                <MudTabPanel Text="Company"></MudTabPanel>
+                <MudTabPanel Text="Company"
+                             BadgeData="unreadCompanyCount > 0 ? unreadCompanyCount : null"
+                             BadgeColor="Color.Error">
+
+                    @if (!companyNotifications.Any())
+                    {
+                        <div class="d-flex justify-content-center align-items-center p-5">
+                            <MudText Typo="Typo.button"
+                                     Color="Color.Tertiary">
+                                No Company Notifications
+                            </MudText>
+                        </div>
+                    }
+                    else
+                    {
+                        <MudList T="string" Dense>
+                            <MudToolBar Dense>
+                                <MudButton Class="ms-auto"
+                                           StartIcon="@Icons.Material.Filled.MarkEmailRead"
+                                           Size="Size.Small">
+                                    Mark All As Read
+                                </MudButton>
+                            </MudToolBar>
+
+                            <MudDivider Light />
+
+                            @foreach (NotificationDTO notification in companyNotifications.OrderByDescending(n => n.Created))
+                            {
+                                <NotificationListItem Notification="notification"
+                                                      OnRead="MarkNotificationAsReadAsync"
+                                                      OnView="MarkNotificationAsReadAsync" />
+
+                                <MudDivider Light DividerType="DividerType.Inset" />
+                            }
+                        </MudList>
+                    }
+
+                </MudTabPanel>
             </MudTabs>
         </MudPaper>
     }
