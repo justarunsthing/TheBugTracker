@@ -1,8 +1,9 @@
-﻿using TheBugTracker.Data;
+﻿using Microsoft.EntityFrameworkCore;
 using TheBugTracker.Client;
-using TheBugTracker.Models;
+using TheBugTracker.Client.Enums;
+using TheBugTracker.Data;
 using TheBugTracker.Interfaces;
-using Microsoft.EntityFrameworkCore;
+using TheBugTracker.Models;
 
 namespace TheBugTracker.Repository
 {
@@ -53,7 +54,7 @@ namespace TheBugTracker.Repository
             await using ApplicationDbContext context = contextFactory.CreateDbContext();
 
             Notification? notification = await context.Notifications
-                .FirstOrDefaultAsync(n => n.Id == notificationId 
+                .FirstOrDefaultAsync(n => n.Id == notificationId
                                           && n.RecipientId == userInfo.UserId
                                           && !n.HasBeenViewed);
 
@@ -62,6 +63,28 @@ namespace TheBugTracker.Repository
                 notification.HasBeenViewed = true;
                 await context.SaveChangesAsync();
             }
+        }
+
+        public async Task MarkAllNotificationsAsReadAsync(UserInfo userInfo, NotificationType? type = null)
+        {
+            await using ApplicationDbContext context = contextFactory.CreateDbContext();
+
+            List<Notification> notifications = await context.Notifications
+                .Where(n => n.RecipientId == userInfo.UserId && !n.HasBeenViewed)
+                .Where(n => type == null || n.Type == type)
+                .ToListAsync();
+
+            foreach (Notification notification in notifications)
+            {
+                notification.HasBeenViewed = true;
+            }
+
+            await context.SaveChangesAsync();
+
+            //await context.Notifications
+            //    .Where(n => n.RecipientId == userInfo.UserId && !n.HasBeenViewed)
+            //    .Where(n => type == null || n.Type == type)
+            //    .ExecuteUpdateAsync(query => query.SetProperty(n => n.HasBeenViewed, true));
         }
     }
 }
