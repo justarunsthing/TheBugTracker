@@ -1,6 +1,7 @@
 ﻿using TheBugTracker.Client;
 using TheBugTracker.Models;
 using TheBugTracker.Interfaces;
+using TheBugTracker.Client.Enums;
 using TheBugTracker.Client.Models;
 using TheBugTracker.Client.Interfaces;
 
@@ -34,6 +35,11 @@ namespace TheBugTracker.Services
         public async Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo)
         {
             await repository.MarkNotificationAsReadAsync(notificationId, userInfo);
+        }
+
+        public async Task MarkAllNotificationsAsReadAsync(UserInfo userInfo, NotificationType? type = null)
+        {
+            await repository.MarkAllNotificationsAsReadAsync(userInfo, type);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using TheBugTracker.Client.Models;
+﻿using TheBugTracker.Client.Enums;
+using TheBugTracker.Client.Models;
 
 namespace TheBugTracker.Client.Interfaces
 {
@@ -25,5 +26,13 @@ namespace TheBugTracker.Client.Interfaces
         /// <param name="notificationId">The Id of the notification</param>
         /// <param name="userInfo">The claims of the current user</param>
         Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo);
+
+        /// <summary>
+        /// Marks all notifications as read if <paramref name="type"/> is not null, 
+        /// marks all notifications with that type as read.
+        /// </summary>
+        /// <param name="userInfo">The claims of the current user</param>
+        /// <param name="type">Optional, the type of notifications to mark as read</param>
+        Task MarkAllNotificationsAsReadAsync(UserInfo userInfo, NotificationType? type = null);
     }
 }
