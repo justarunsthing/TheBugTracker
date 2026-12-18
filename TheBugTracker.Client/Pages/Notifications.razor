@@ -34,7 +34,8 @@
                             <MudButton Class="ms-auto"
                                        StartIcon="@Icons.Material.Filled.MarkEmailRead"
                                        Size="Size.Small"
-                                       OnClick="async () => await HandleReadAllNotificationsAsync()">
+                                       OnClick="async () => await HandleReadAllNotificationsAsync()"
+                                       Disabled="unreadCount <= 0">
                                 Mark All As Read
                             </MudButton>
                         </MudToolBar>
@@ -71,7 +72,8 @@
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
                                            Size="Size.Small"
-                                           OnClick="async () => await HandleReadAllNotificationsAsync()">
+                                           OnClick="async () => await HandleReadAllNotificationsAsync()"
+                                           Disabled="unreadCount <= 0">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -110,7 +112,8 @@
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
                                            Size="Size.Small"
-                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Project)">
+                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Project)"
+                                           Disabled="unreadProjectCount <= 0">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -171,7 +174,8 @@
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
                                            Size="Size.Small"
-                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Ticket)">
+                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Ticket)"
+                                           Disabled="unreadTicketCount <= 0">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -231,7 +235,8 @@
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
                                            Size="Size.Small"
-                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Company)">
+                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Company)"
+                                           Disabled="unreadCompanyCount <= 0">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
