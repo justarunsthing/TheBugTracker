@@ -33,7 +33,8 @@
                         <MudToolBar Dense>
                             <MudButton Class="ms-auto"
                                        StartIcon="@Icons.Material.Filled.MarkEmailRead"
-                                       Size="Size.Small">
+                                       Size="Size.Small"
+                                       OnClick="async () => await HandleReadAllNotificationsAsync()">
                                 Mark All As Read
                             </MudButton>
                         </MudToolBar>
@@ -69,7 +70,8 @@
                             <MudToolBar Dense>
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
-                                           Size="Size.Small">
+                                           Size="Size.Small"
+                                           OnClick="async () => await HandleReadAllNotificationsAsync()">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -107,7 +109,8 @@
                             <MudToolBar Dense>
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
-                                           Size="Size.Small">
+                                           Size="Size.Small"
+                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Project)">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -167,7 +170,8 @@
                             <MudToolBar Dense>
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
-                                           Size="Size.Small">
+                                           Size="Size.Small"
+                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Ticket)">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -226,7 +230,8 @@
                             <MudToolBar Dense>
                                 <MudButton Class="ms-auto"
                                            StartIcon="@Icons.Material.Filled.MarkEmailRead"
-                                           Size="Size.Small">
+                                           Size="Size.Small"
+                                           OnClick="async () => await HandleReadAllNotificationsAsync(NotificationType.Company)">
                                     Mark All As Read
                                 </MudButton>
                             </MudToolBar>
@@ -237,7 +242,7 @@
                             {
                                 <NotificationListItem Notification="notification"
                                                       OnRead="MarkNotificationAsReadAsync"
-                                                      OnView="MarkNotificationAsReadAsync" />
+                                                      OnView="ViewNotificationAsync" />
 
                                 <MudDivider Light DividerType="DividerType.Inset" />
                             }
@@ -250,7 +255,7 @@
     }
 </MudContainer>
 
-@code {
+    @code {
     [CascadingParameter]
     public Task<AuthenticationState> AuthStateTask { get; set; } = default!;
     private UserInfo? userInfo;
@@ -306,7 +311,7 @@
             }
         }
     }
-    
+
     private async Task MarkNotificationAsReadAsync(int id)
     {
         if (userInfo is not null)
@@ -341,6 +346,25 @@
             };
 
             Nav.NavigateTo(url);
+        }
+    }
+
+    private async Task HandleReadAllNotificationsAsync(NotificationType? type = null)
+    {
+        userInfo ??= await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
+
+        if (userInfo is not null)
+        {
+            try
+            {
+                await NotificationService.MarkAllNotificationsAsReadAsync(userInfo, type);
+                await RefreshNotificationsAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                Snackbar.Add("Failed to mark all notifications as read!", Severity.Error);
+            }
         }
     }
 }
