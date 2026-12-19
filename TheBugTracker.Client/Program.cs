@@ -15,5 +15,6 @@ builder.Services.AddScoped<IProjectDTOService, WASMProjectDTOService>();
 builder.Services.AddScoped<ICompanyDTOService, WASMCompanyDTOService>();
 builder.Services.AddScoped<ITicketDTOService, WASMTicketDTOService>();
 builder.Services.AddScoped<IInviteDTOService, WASMInviteDTOService>();
+builder.Services.AddScoped<INotificationDTOService, WASMNotificationDTOService>();
 
 await builder.Build().RunAsync();
