@@ -15,7 +15,7 @@ namespace TheBugTracker.Controllers
         private UserInfo UserInfo => UserInfoHelper.GetUserInfo(User)!;
 
         /// <summary>
-        /// Gets Latest Notifications
+        /// Get Latest Notifications
         /// </summary>
         /// <param name="count">The maximum number of notifications to retrieve</param>
         /// <remarks>
@@ -29,6 +29,20 @@ namespace TheBugTracker.Controllers
             IEnumerable<NotificationDTO> notifications = await notificationService.GetLatestNotificationsAsync(count, UserInfo);
             
             return Ok(notifications);
+        }
+
+        /// <summary>
+        /// Get Unread Count
+        /// </summary>
+        /// <remarks>
+        /// Returns the total numberof unread notifications for the current user.
+        /// </remarks>
+        [HttpGet("unread/count")]
+        public async Task<ActionResult<int>> GetUnreadCount()
+        {
+            int count = await notificationService.GetUnreadCountAsync(UserInfo);
+
+            return Ok(count);
         }
     }
 }
