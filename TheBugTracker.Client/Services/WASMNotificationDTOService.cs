@@ -28,9 +28,20 @@ namespace TheBugTracker.Client.Services
             }
         }
 
-        public Task<int> GetUnreadCountAsync(UserInfo userInfo)
+        public async Task<int> GetUnreadCountAsync(UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            try
+            {
+                string responseBody = await http.GetStringAsync("api/notifications/unread/count");
+                int count = int.Parse(responseBody);
+
+                return count;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
         }
 
         public Task MarkAllNotificationsAsReadAsync(UserInfo userInfo, NotificationType? type = null)
