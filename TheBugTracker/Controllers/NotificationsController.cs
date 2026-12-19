@@ -14,6 +14,15 @@ namespace TheBugTracker.Controllers
     {
         private UserInfo UserInfo => UserInfoHelper.GetUserInfo(User)!;
 
+        /// <summary>
+        /// Gets Latest Notifications
+        /// </summary>
+        /// <param name="count">The maximum number of notifications to retrieve</param>
+        /// <remarks>
+        /// Retrieves a fixed number of the latest notifications for the user.
+        /// 
+        /// This endpoint will return the latest _unread_ notifications first, followed by the latest read notifications.
+        /// </remarks>
         [HttpGet("latest")]
         public async Task<ActionResult<IEnumerable<NotificationDTO>>> GetLatestNotifications([FromQuery] int count = 2)
         {
