@@ -1,4 +1,5 @@
-﻿using TheBugTracker.Client.Enums;
+﻿using System.Net.Http.Json;
+using TheBugTracker.Client.Enums;
 using TheBugTracker.Client.Models;
 using TheBugTracker.Client.Interfaces;
 
@@ -11,9 +12,20 @@ namespace TheBugTracker.Client.Services
             throw new NotImplementedException();
         }
 
-        public Task<IEnumerable<NotificationDTO>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
+        public async Task<IEnumerable<NotificationDTO>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            try
+            {
+                List<NotificationDTO> notifications = await http.GetFromJsonAsync<List<NotificationDTO>>($"api/notifications/latest?count={count}") 
+                    ?? throw new HttpIOException(HttpRequestError.InvalidResponse);
+
+                return notifications;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return [];
+            }
         }
 
         public Task<int> GetUnreadCountAsync(UserInfo userInfo)
