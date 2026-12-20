@@ -60,9 +60,10 @@ namespace TheBugTracker.Client.Services
             throw new NotImplementedException();
         }
 
-        public Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo)
+        public async Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            var response = await http.DeleteAsync($"api/notifications/{notificationId}");
+            response.EnsureSuccessStatusCode();
         }
     }
 }
