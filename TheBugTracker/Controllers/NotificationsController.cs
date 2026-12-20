@@ -72,7 +72,20 @@ namespace TheBugTracker.Controllers
         public async Task<IActionResult> MarkAllAsRead([FromQuery] NotificationType? type = null)
         {
             await notificationService.MarkAllNotificationsAsReadAsync(UserInfo, type);
+            return NoContent();
+        }
 
+        /// <summary>
+        /// Read Notification
+        /// </summary>
+        /// <param name="id">The ID of the notification to mark as read</param>
+        /// <remarks>
+        /// Mark a single notification as read for the current user.
+        /// </remarks>
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> MarkAsReadById(int id)
+        {
+            await notificationService.MarkNotificationAsReadAsync(id, UserInfo);
             return NoContent();
         }
     }
