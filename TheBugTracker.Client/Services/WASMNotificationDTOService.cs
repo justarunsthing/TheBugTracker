@@ -7,9 +7,20 @@ namespace TheBugTracker.Client.Services
 {
     public class WASMNotificationDTOService(HttpClient http) : INotificationDTOService
     {
-        public Task<IEnumerable<NotificationDTO>> GetAllNotificationsAsync(UserInfo userInfo)
+        public async Task<IEnumerable<NotificationDTO>> GetAllNotificationsAsync(UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            try
+            {
+                List<NotificationDTO> notifications = await http.GetFromJsonAsync<List<NotificationDTO>>("api/notifications")
+                    ?? throw new HttpIOException(HttpRequestError.InvalidResponse);
+
+                return notifications;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                return [];
+            }
         }
 
         public async Task<IEnumerable<NotificationDTO>> GetLatestNotificationsAsync(int count, UserInfo userInfo)
