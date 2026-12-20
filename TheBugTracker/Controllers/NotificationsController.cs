@@ -14,6 +14,14 @@ namespace TheBugTracker.Controllers
     {
         private UserInfo UserInfo => UserInfoHelper.GetUserInfo(User)!;
 
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<NotificationDTO>>> GetAllNotifications()
+        {
+            IEnumerable<NotificationDTO> notifications = await notificationService.GetAllNotificationsAsync(UserInfo);
+            
+            return Ok(notifications);
+        }
+
         /// <summary>
         /// Get Latest Notifications
         /// </summary>
