@@ -55,9 +55,12 @@ namespace TheBugTracker.Client.Services
             }
         }
 
-        public Task MarkAllNotificationsAsReadAsync(UserInfo userInfo, NotificationType? type = null)
+        public async Task MarkAllNotificationsAsReadAsync(UserInfo userInfo, NotificationType? type = null)
         {
-            throw new NotImplementedException();
+            string query = type.HasValue ? $"?type={type}" : string.Empty;
+            var response = await http.DeleteAsync($"api/notifications{query}");
+
+            response.EnsureSuccessStatusCode();
         }
 
         public async Task MarkNotificationAsReadAsync(int notificationId, UserInfo userInfo)
