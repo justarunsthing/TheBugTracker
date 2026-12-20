@@ -1,5 +1,6 @@
 ﻿using TheBugTracker.Client;
 using Microsoft.AspNetCore.Mvc;
+using TheBugTracker.Client.Enums;
 using TheBugTracker.Client.Models;
 using TheBugTracker.Client.Helpers;
 using TheBugTracker.Client.Interfaces;
@@ -49,7 +50,7 @@ namespace TheBugTracker.Controllers
         /// Get Unread Count
         /// </summary>
         /// <remarks>
-        /// Returns the total numberof unread notifications for the current user.
+        /// Returns the total number of unread notifications for the current user.
         /// </remarks>
         [HttpGet("unread/count")]
         public async Task<ActionResult<int>> GetUnreadCount()
@@ -57,6 +58,22 @@ namespace TheBugTracker.Controllers
             int count = await notificationService.GetUnreadCountAsync(UserInfo);
 
             return Ok(count);
+        }
+
+        /// <summary>
+        /// Read All Notifications
+        /// </summary>
+        /// <param name="type">Optional; if provided, marks only notifications of this type as read</param>
+        /// <remarks>
+        /// Marks all notifications for the current user as read. If a notification type is specified, 
+        /// only notifications of that type will be marked as read.
+        /// </remarks>
+        [HttpDelete]
+        public async Task<IActionResult> MarkAllAsRead([FromQuery] NotificationType? type = null)
+        {
+            await notificationService.MarkAllNotificationsAsReadAsync(UserInfo, type);
+
+            return NoContent();
         }
     }
 }
