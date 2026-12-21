@@ -1,0 +1,67 @@
+﻿@page "/dashboard"
+@attribute [Authorize]
+@inject ICompanyDTOService CompanyService
+@inject ISnackbar SnackBar
+
+<PageTitle>Dashboard | The Bug Tracker</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="page-container">
+    <MudBreadcrumbs Items="breadcrumbs" />
+
+    @if (isLoading)
+    {
+        <LoadingSpinner Message="Loading dashboard..." />
+    }
+    else if (data is null)
+    {
+        <div class="d-flex h-100 justify-content-center align-items-center">
+            <MudText Typo="Typo.button"
+                     Color="Color.Tertiary">
+                Something went wrong while loading your dashboard!
+            </MudText>
+        </div>
+    }
+    else
+    {
+        <div class="vstack gap-3">
+            <div class="hstack gap-3">
+                <div>Total projects: @data.TotalProjectCount</div>
+                <div>Total tickets: @data.TotalTicketCount</div>
+                <div>Open tickets: @data.OpenTicketCount</div>
+                <div>Resolved tickets: @data.ResolvedTicketCount</div>
+            </div>
+        </div>
+    }
+</MudContainer>
+
+    @code {
+    [CascadingParameter]
+    public Task<AuthenticationState> AuthStateTask { get; set; } = default!;
+    private UserInfo? userInfo;
+
+    private static readonly List<BreadcrumbItem> breadcrumbs = new()
+    {
+        new BreadcrumbItem("Home", href: "/"),
+        new BreadcrumbItem("Dashboard", href: null, disabled: true)
+    };
+
+    private bool isLoading = true;
+    private DashboardDTO? data;
+
+    protected override async Task OnInitializedAsync()
+    {
+        userInfo ??= await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
+
+        try
+        {
+            data = await CompanyService.GetDashboardDataAsync(userInfo!);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+            SnackBar.Add("Failed to load dashboard data!", Severity.Error);
+        }
+
+        isLoading = false;
+    }
+}
