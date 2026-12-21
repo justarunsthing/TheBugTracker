@@ -1,6 +1,7 @@
 ﻿using TheBugTracker.Client;
 using TheBugTracker.Models;
 using TheBugTracker.Client.Enums;
+using TheBugTracker.Client.Models;
 
 namespace TheBugTracker.Interfaces
 {
@@ -24,6 +25,12 @@ namespace TheBugTracker.Interfaces
         /// </summary>
         /// <param name="userInfo">The current user's claims</param>
         Task<Company> GetCompanyAsync(UserInfo userInfo);
+
+        /// <summary>
+        /// Retrieves the data for the user's company dashboard
+        /// </summary>
+        /// <param name="userInfo">The claims of the current user</param>
+        Task<DashboardDTO> GetDashboardDataAsync(UserInfo userInfo);
 
         /// <summary>
         /// Updates a company's details in the database if the user is the admin of the company

@@ -3,6 +3,7 @@ using TheBugTracker.Client;
 using TheBugTracker.Models;
 using TheBugTracker.Interfaces;
 using TheBugTracker.Client.Enums;
+using TheBugTracker.Client.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using TheBugTracker.Client.Extensions;
@@ -39,6 +40,29 @@ namespace TheBugTracker.Repository
                 .FirstAsync(c => c.Id == userInfo.CompanyId);
 
             return company;
+        }
+
+        public async Task<DashboardDTO> GetDashboardDataAsync(UserInfo userInfo)
+        {
+            await using ApplicationDbContext context = contextFactory.CreateDbContext();
+
+            IQueryable<Project> companyProjects = context.Projects.Where(p => p.CompanyId == userInfo.CompanyId);
+            IQueryable<Ticket> companyTickets = context.Tickets.Where(t => t.Project!.CompanyId == userInfo.CompanyId);
+
+            int totalProjectCount = await companyProjects.CountAsync();
+            int totalTicketCount = await companyTickets.CountAsync();
+            int openTicketCount = await companyTickets.Where(t => t.Status != TicketStatus.Resolved).CountAsync();
+            int resolvedTicketCount = await companyTickets.Where(t => t.Status == TicketStatus.Resolved).CountAsync();
+
+            DashboardDTO result = new()
+            {
+                TotalProjectCount = totalProjectCount,
+                TotalTicketCount = totalTicketCount,
+                OpenTicketCount = openTicketCount,
+                ResolvedTicketCount = resolvedTicketCount
+            };
+
+            return result;
         }
 
         public async Task UpdateCompanyAsync(Company company, UserInfo userInfo)
