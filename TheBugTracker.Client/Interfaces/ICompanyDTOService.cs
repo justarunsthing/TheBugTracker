@@ -24,13 +24,19 @@ namespace TheBugTracker.Client.Interfaces
         /// <param name="userInfo">The current user's claims</param>
         Task<CompanyDTO> GetCompanyAsync(UserInfo userInfo);
 
+
+        /// <summary>
+        /// Retrieves the data for the user's company dashboard
+        /// </summary>
+        /// <param name="userInfo">The claims of the current user</param>
+        Task<DashboardDTO> GetDashboardDataAsync(UserInfo userInfo);
+
         /// <summary>
         /// Updates a company's details in the database if the user is the admin of the company
         /// </summary>
         /// <param name="company">The company details to update</param>
         /// <param name="userInfo">The current user's claims</param>
         Task UpdateCompanyAsync(CompanyDTO company, UserInfo userInfo);
-
 
         /// <summary>
         /// Assigns a user to a new role, removing them from any previous ones.

@@ -58,6 +58,13 @@ namespace TheBugTracker.Services
             return dto;
         }
 
+        public async Task<DashboardDTO> GetDashboardDataAsync(UserInfo userInfo)
+        {
+            DashboardDTO data = await repository.GetDashboardDataAsync(userInfo);
+
+            return data;
+        }
+
         public async Task UpdateCompanyAsync(CompanyDTO company, UserInfo userInfo)
         {
             if (!userInfo.IsInRole(Role.Admin))
