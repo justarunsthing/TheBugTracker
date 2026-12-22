@@ -23,18 +23,74 @@
     }
     else
     {
-        <div class="vstack gap-3">
+        <div class="row g-3">
             <div class="hstack gap-3">
-                <div>Total projects: @data.TotalProjectCount</div>
-                <div>Total tickets: @data.TotalTicketCount</div>
-                <div>Open tickets: @data.OpenTicketCount</div>
-                <div>Resolved tickets: @data.ResolvedTicketCount</div>
+                <div class="col-6 col-md-3">
+                    <MudPaper Class="p-3 h-100 vstack gap-2 align-items-center">
+                        <MudText Typo="Typo.h6" Align="Align.Center">
+                            Total Projects
+                        </MudText>
+                        <MudChip T="int" 
+                                 Label="true"
+                                 Color="Color.Primary"
+                                 Style="min-width: 6rem; margin-top: auto;">
+                            <MudText Typo="Typo.h5">
+                                @data.TotalProjectCount
+                            </MudText>
+                        </MudChip>
+                    </MudPaper>
+                </div>
+                <div class="col-6 col-md-3">
+                    <MudPaper Class="p-3 h-100 vstack gap-2 align-items-center">
+                        <MudText Typo="Typo.h6" Align="Align.Center">
+                            Total Tickets
+                        </MudText>
+                        <MudChip T="int"
+                                 Label="true"
+                                 Color="Color.Primary"
+                                 Style="min-width: 6rem; margin-top: auto;">
+                            <MudText Typo="Typo.h5">
+                                @data.TotalTicketCount
+                            </MudText>
+                        </MudChip>
+                    </MudPaper>
+                </div>
+                <div class="col-6 col-md-3">
+                    <MudPaper Class="p-3 h-100 vstack gap-2 align-items-center">
+                        <MudText Typo="Typo.h6" Align="Align.Center">
+                            Open Tickets
+                        </MudText>
+                        <MudChip T="int"
+                                 Label="true"
+                                 Color="Color.Info"
+                                 Style="min-width: 6rem; margin-top: auto;">
+                            <MudText Typo="Typo.h5">
+                                @data.OpenTicketCount
+                            </MudText>
+                        </MudChip>
+                    </MudPaper>
+                </div>
+                <div class="col-6 col-md-3">
+                    <MudPaper Class="p-3 h-100 vstack gap-2 align-items-center">
+                        <MudText Typo="Typo.h6" Align="Align.Center">
+                            Resolved Tickets
+                        </MudText>
+                        <MudChip T="int"
+                                 Label="true"
+                                 Color="Color.Success"
+                                 Style="min-width: 6rem; margin-top: auto;">
+                            <MudText Typo="Typo.h5">
+                                @data.ResolvedTicketCount
+                            </MudText>
+                        </MudChip>
+                    </MudPaper>
+                </div>
             </div>
         </div>
     }
 </MudContainer>
 
-    @code {
+@code {
     [CascadingParameter]
     public Task<AuthenticationState> AuthStateTask { get; set; } = default!;
     private UserInfo? userInfo;
