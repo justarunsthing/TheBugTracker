@@ -66,7 +66,7 @@ namespace TheBugTracker.Repository
 
             List<MonthlyTickets> ticketsOverTime = [];
             List<MonthlyTickets> resolvedOverTime = [];
-            var now = DateTimeOffset.Now;
+            var now = DateTimeOffset.UtcNow;
 
             for (int monthsAgo = 12; monthsAgo >= 0; monthsAgo--)
             {
