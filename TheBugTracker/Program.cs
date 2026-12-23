@@ -15,6 +15,7 @@ using TheBugTracker.Models;
 using TheBugTracker.Repository;
 using TheBugTracker.Services;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using ApexCharts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -78,6 +79,7 @@ builder.Services.AddControllers();
 builder.Services.AddHttpClient();
 builder.Services.AddOutputCache();
 builder.Services.AddMudServices();
+builder.Services.AddApexCharts();
 
 builder.Services.AddAuthentication(options =>
     {
