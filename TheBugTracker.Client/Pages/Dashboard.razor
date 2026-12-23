@@ -192,7 +192,7 @@
             @* Table: upcoming project deadlines / chart: projects by priority *@
             <div class="row g-3">
                 <div class="col-12 col-md-6 col-lg-7 col-xl-8">
-                    <MudPaper Class="p-3">
+                    <MudPaper Class="p-3 h-100">
                         <MudText Typo="Typo.h6" GutterBottom>
                             Recent & Upcoming Deadlines
                         </MudText>
@@ -226,7 +226,22 @@
                     </MudPaper>
                 </div>
                 <div class="col-12 col-md-6 col-lg-6 col-xl-4">
+                    <MudPaper Class="p-3 h-100 vstack">
+                        <MudText Typo="Typo.h6" GutterBottom>
+                            Projects by Priority
+                        </MudText>
 
+                        <div class="my-auto">
+                            <ApexCharts.ApexChart TItem="ProjectPriorityCount">
+                                <ApexCharts.ApexPointSeries Items="data.ProjectsByPriority.OrderBy(ppc => ppc.Priority)"
+                                                            XValue="ppc => ppc.Priority.GetDisplayName()"
+                                                            YValue="ppc => ppc.Count"
+                                                            Name="Projects"
+                                                            SeriesType="ApexCharts.SeriesType.Pie"
+                                                            PointColor="@(ppc => $"var(--mud-palette-{ppc.Priority.GetColor()})".ToLower())" />
+                            </ApexCharts.ApexChart>
+                        </div>
+                    </MudPaper>
                 </div>
             </div>
         </div>
