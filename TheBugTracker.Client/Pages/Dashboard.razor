@@ -188,6 +188,47 @@
                     </MudPaper>
                 </div>
             </div>
+
+            @* Table: upcoming project deadlines / chart: projects by priority *@
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-7 col-xl-8">
+                    <MudPaper Class="p-3">
+                        <MudText Typo="Typo.h6" GutterBottom>
+                            Recent & Upcoming Deadlines
+                        </MudText>
+                        <MudSimpleTable Dense Elevation="0">
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (ProjectDTO project in data.RecentDeadlines)
+                                {
+                                    <tr>
+                                        <td>
+                                            <MudLink Typo="Typo.inherit" Href="@($"projects/{project.Id}")">
+                                                @project.Name
+                                            </MudLink>
+                                        </td>
+                                        <td>
+                                            @project.StartDate?.ToString("d")
+                                        </td>
+                                        <td class="@(project.EndDate < DateTimeOffset.UtcNow ? "mud-error-text fw-bold" : "")">
+                                            @project.EndDate?.ToString("d")
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </MudSimpleTable>
+                    </MudPaper>
+                </div>
+                <div class="col-12 col-md-6 col-lg-6 col-xl-4">
+
+                </div>
+            </div>
         </div>
     }
 </MudContainer>
