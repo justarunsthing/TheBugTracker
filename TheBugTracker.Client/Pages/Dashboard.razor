@@ -23,8 +23,9 @@
     }
     else
     {
-        <div class="row g-3">
-            <div class="hstack gap-3">
+        <div class="vstack gap-3">
+            @* Total projects / total tickets / open tickets / closed tickets *@
+            <div class="row g-3">
                 <div class="col-6 col-md-3">
                     <MudPaper Class="p-3 h-100 vstack gap-2 align-items-center">
                         <MudText Typo="Typo.h6" Align="Align.Center">
@@ -86,6 +87,68 @@
                     </MudPaper>
                 </div>
             </div>
+
+            @* Table of recent ticket history *@
+            <MudPaper Class="p-3">
+                <MudText Typo="Typo.h6" 
+                         GutterBottom>
+                    Recent Tickets
+                </MudText>
+                <MudSimpleTable Dense 
+                                Elevation="0">
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Status</th>
+                            <th>Developer</th>
+                            <th>Type</th>
+                            <th>Updated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (TicketDTO ticket in data.RecentlyUpdatedTickets)
+                        {
+                            <tr>
+                                <td>
+                                    <MudLink Href="@($"tickets/{ticket.Id}")"
+                                             Typo="Typo.inherit">
+                                        @ticket.Title
+                                    </MudLink>
+                                </td>
+                                <td>
+                                    <MudChip T="string" 
+                                             Size="Size.Small"
+                                             Color="ticket.Status.GetColor()">
+                                        @ticket.Status.GetDisplayName()
+                                    </MudChip>
+                                </td>
+                                <td>
+                                    @if (ticket.DeveloperUser is not null)
+                                    {
+                                        <UserChip User="ticket.DeveloperUser" />
+                                    }
+                                    else
+                                    {
+                                        <text>
+                                            Unassigned
+                                        </text>
+                                    }
+                                </td>
+                                <td>
+                                    <MudChip T="string"
+                                             Size="Size.Small"
+                                             Color="ticket.Type.GetColor()">
+                                        @ticket.Type.GetDisplayName()
+                                    </MudChip>
+                                </td>
+                                <td>
+                                    @ticket.LastModified.ToString("g")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </MudSimpleTable>
+            </MudPaper>
         </div>
     }
 </MudContainer>

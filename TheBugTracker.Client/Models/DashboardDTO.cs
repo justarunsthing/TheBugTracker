@@ -16,5 +16,8 @@ namespace TheBugTracker.Client.Models
         [Description("The total number of tickets in a resolved status")]
         public int ResolvedTicketCount { get; set; }
 
+        [Description("The five most recently updated tickets in the company")]
+        public IEnumerable<TicketDTO> RecentlyUpdatedTickets { get; set; } = [];
+
     }
 }
