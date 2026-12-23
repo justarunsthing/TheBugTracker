@@ -19,5 +19,12 @@ namespace TheBugTracker.Client.Models
         [Description("The five most recently updated tickets in the company")]
         public IEnumerable<TicketDTO> RecentlyUpdatedTickets { get; set; } = [];
 
+        [Description("The number of tickets created each month")]
+        public IEnumerable<MonthlyTickets> TicketsOverTime { get; set; } = [];
+
+        [Description("The number of tickets resolved each month")]
+        public IEnumerable<MonthlyTickets> ResolvedOverTime { get; set; } = [];
     }
+
+    public record MonthlyTickets(DateTimeOffset Month, int Count);
 }

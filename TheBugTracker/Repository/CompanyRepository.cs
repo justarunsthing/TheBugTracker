@@ -61,13 +61,66 @@ namespace TheBugTracker.Repository
                 .Select(t => t.ToDTO())
                 .ToListAsync();
 
+            List<MonthlyTickets> ticketsOverTime = [];
+            List<MonthlyTickets> resolvedOverTime = [];
+            var now = DateTimeOffset.Now;
+
+            for (int monthsAgo = 12; monthsAgo >= 0; monthsAgo--)
+            {
+                int year = now.Year;
+                int month = now.Month - monthsAgo;
+
+                // Wrap around for previous years
+                if (month <= 0)
+                {
+                    year -= 1;
+                    month += 12;
+                }
+
+                // Find the beginning of the month
+                var thisMonth = new DateTimeOffset(
+                    year, 
+                    month, 
+                    day: 1, 
+                    hour: 0, 
+                    minute: 0, 
+                    second: 0, 
+                    TimeSpan.Zero);
+
+                // Find the end of the month
+                var nextMonth = new DateTimeOffset(
+                    year: month == 12 ? year + 1 : year, 
+                    month: month == 12 ? 1 : month + 1, 
+                    day: 1, 
+                    hour: 0, 
+                    minute: 0, 
+                    second: 0, 
+                    TimeSpan.Zero);
+
+                var createdCount = await companyTickets.CountAsync(t => t.Created >= thisMonth && t.Created < nextMonth);
+                var resolvedCount = await companyTickets
+                    .Where(t => t.Status == TicketStatus.Resolved)
+                    .CountAsync(t => t.Updated.HasValue
+                                     ? (t.Updated >= thisMonth && t.Updated < nextMonth)
+                                     : (t.Created >= thisMonth && t.Created < nextMonth));
+
+                // Ignore first few months if they don't have any data
+                if (ticketsOverTime.Count > 0 || resolvedOverTime.Count > 0 || createdCount > 0 || resolvedCount > 0)
+                {
+                    ticketsOverTime.Add(new MonthlyTickets(thisMonth, createdCount));
+                    resolvedOverTime.Add(new MonthlyTickets(thisMonth, resolvedCount));
+                }
+            }
+
             DashboardDTO result = new()
             {
                 TotalProjectCount = totalProjectCount,
                 TotalTicketCount = totalTicketCount,
                 OpenTicketCount = openTicketCount,
                 ResolvedTicketCount = resolvedTicketCount,
-                RecentlyUpdatedTickets = recentlyUpdatedTickets
+                RecentlyUpdatedTickets = recentlyUpdatedTickets,
+                TicketsOverTime = ticketsOverTime,
+                ResolvedOverTime = resolvedOverTime
             };
 
             return result;
