@@ -149,6 +149,33 @@
                     </tbody>
                 </MudSimpleTable>
             </MudPaper>
+
+            @* Chart: tickets over time / chart: tickets by priority *@
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <MudPaper Class="p-3 h-100">
+                        <MudText Typo="Typo.h6" GutterBottom>
+                            Tickets Over Time
+                        </MudText>
+                        <ApexCharts.ApexChart TItem="MonthlyTickets">
+                            <ApexCharts.ApexPointSeries Items="data.TicketsOverTime.OrderBy(mt => mt.Month)"
+                                             YValue="mt => mt.Count"
+                                             XValue="@(mt => mt.Month.ToString("MMM yyyy"))"
+                                             Name="Submitted Tickets"
+                                                        SeriesType="ApexCharts.SeriesType.Area" />
+
+                            <ApexCharts.ApexPointSeries Items="data.ResolvedOverTime.OrderBy(mt => mt.Month)"
+                                             YValue="mt => mt.Count"
+                                             XValue="@(mt => mt.Month.ToString("MMM yyyy"))"
+                                             Name="Resolved Tickets"
+                                             SeriesType="ApexCharts.SeriesType.Area" />
+                        </ApexCharts.ApexChart>
+                    </MudPaper>
+                </div>
+                <div class="col-12 col-md-6">
+
+                </div>
+            </div>
         </div>
     }
 </MudContainer>
