@@ -28,6 +28,9 @@ namespace TheBugTracker.Client.Models
 
         [Description("The number of tickets assigned to each priority")]
         public IEnumerable<TicketPriotityCount> TicketsByPriority { get; set; } = [];
+
+        [Description("The company projects closest to their end date")]
+        public IEnumerable<ProjectDTO> RecentDeadlines { get; set; } = [];
     }
 
     public record MonthlyTickets(DateTimeOffset Month, int Count);

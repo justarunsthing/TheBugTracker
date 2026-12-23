@@ -46,8 +46,11 @@ namespace TheBugTracker.Repository
         {
             await using ApplicationDbContext context = contextFactory.CreateDbContext();
 
-            IQueryable<Project> companyProjects = context.Projects.Where(p => p.CompanyId == userInfo.CompanyId);
-            IQueryable<Ticket> companyTickets = context.Tickets.Where(t => t.Project!.CompanyId == userInfo.CompanyId);
+            IQueryable<Project> companyProjects = context.Projects
+                .Where(p => p.CompanyId == userInfo.CompanyId && !p.IsArchived);
+
+            IQueryable<Ticket> companyTickets = context.Tickets
+                .Where(t => t.Project!.CompanyId == userInfo.CompanyId && !t.IsArchived);
 
             int totalProjectCount = await companyProjects.CountAsync();
             int totalTicketCount = await companyTickets.CountAsync();
@@ -117,6 +120,12 @@ namespace TheBugTracker.Repository
                 .Select(group => new TicketPriotityCount(group.Key, group.Count()))
                 .ToListAsync();
 
+            List<ProjectDTO> recentDeadlines = await companyProjects
+                .OrderBy(p => now > p.EndDate ? now - p.EndDate : p.EndDate - now)
+                .Take(5)
+                .Select(p => p.ToDTO())
+                .ToListAsync();
+
             DashboardDTO result = new()
             {
                 TotalProjectCount = totalProjectCount,
@@ -126,7 +135,8 @@ namespace TheBugTracker.Repository
                 RecentlyUpdatedTickets = recentlyUpdatedTickets,
                 TicketsOverTime = ticketsOverTime,
                 ResolvedOverTime = resolvedOverTime,
-                TicketsByPriority = ticketsByPriority
+                TicketsByPriority = ticketsByPriority,
+                RecentDeadlines = recentDeadlines
             };
 
             return result;
