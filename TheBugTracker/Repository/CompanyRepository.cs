@@ -51,15 +51,23 @@ namespace TheBugTracker.Repository
 
             int totalProjectCount = await companyProjects.CountAsync();
             int totalTicketCount = await companyTickets.CountAsync();
-            int openTicketCount = await companyTickets.Where(t => t.Status != TicketStatus.Resolved).CountAsync();
             int resolvedTicketCount = await companyTickets.Where(t => t.Status == TicketStatus.Resolved).CountAsync();
+            int openTicketCount = totalTicketCount - resolvedTicketCount;
+
+            var recentlyUpdatedTickets = await companyTickets
+                .OrderByDescending(t => t.Updated.HasValue ? t.Updated : t.Created)
+                .Include(t => t.DeveloperUser)
+                .Take(5)
+                .Select(t => t.ToDTO())
+                .ToListAsync();
 
             DashboardDTO result = new()
             {
                 TotalProjectCount = totalProjectCount,
                 TotalTicketCount = totalTicketCount,
                 OpenTicketCount = openTicketCount,
-                ResolvedTicketCount = resolvedTicketCount
+                ResolvedTicketCount = resolvedTicketCount,
+                RecentlyUpdatedTickets = recentlyUpdatedTickets
             };
 
             return result;
