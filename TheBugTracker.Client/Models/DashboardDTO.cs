@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using TheBugTracker.Client.Enums;
 
 namespace TheBugTracker.Client.Models
 {
@@ -24,7 +25,11 @@ namespace TheBugTracker.Client.Models
 
         [Description("The number of tickets resolved each month")]
         public IEnumerable<MonthlyTickets> ResolvedOverTime { get; set; } = [];
+
+        [Description("The number of tickets assigned to each priority")]
+        public IEnumerable<TicketPriotityCount> TicketsByPriority { get; set; } = [];
     }
 
     public record MonthlyTickets(DateTimeOffset Month, int Count);
+    public record TicketPriotityCount(TicketPriority Priority, int Count);
 }
