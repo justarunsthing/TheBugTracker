@@ -55,7 +55,23 @@ namespace TheBugTracker.Controllers
         {
             CompanyDTO company = await companyService.GetCompanyAsync(UserInfo);
 
-            return company;
+            return Ok(company);
+        }
+        
+        /// <summary>
+        /// Get Dashboard Data
+        /// </summary>
+        /// <remarks>
+        /// Fetch the metrics used in the dashboard for the current user's company.
+        /// 
+        /// *Note: Review the response body for specific details*
+        /// </remarks>
+        [HttpGet("dashboard")]
+        public async Task<ActionResult<DashboardDTO>> GetDashboardData()
+        {
+            DashboardDTO dashboardDTO = await companyService.GetDashboardDataAsync(UserInfo);
+
+            return Ok(dashboardDTO);
         }
 
         /// <summary>
