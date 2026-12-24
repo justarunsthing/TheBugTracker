@@ -37,10 +37,14 @@ namespace TheBugTracker.Client.Models
 
         [Description("The number of tickets assigned to each status")]
         public IEnumerable<TicketStatusCount> TicketsByStatus { get; set; } = [];
+
+        [Description("The number of tickets in each of the project")]
+        public IEnumerable<ProjectTicketCount> TicketsByProject { get; set; } = [];
     }
 
     public record MonthlyTickets(DateTimeOffset Month, int Count);
     public record TicketPriotityCount(TicketPriority Priority, int Count);
     public record ProjectPriorityCount(ProjectPriority Priority, int Count);
     public record TicketStatusCount(TicketStatus Status, int Count);
+    public record ProjectTicketCount(string ProjectName, int Count);
 }
