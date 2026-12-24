@@ -45,9 +45,12 @@ namespace TheBugTracker.Client.Services
             return company;
         }
 
-        public Task<DashboardDTO> GetDashboardDataAsync(UserInfo userInfo)
+        public async Task<DashboardDTO> GetDashboardDataAsync(UserInfo userInfo)
         {
-            throw new NotImplementedException();
+            DashboardDTO data = await http.GetFromJsonAsync<DashboardDTO>("api/company/dashboard")
+                ?? throw new HttpIOException(HttpRequestError.InvalidResponse);
+
+            return data;
         }
 
         public async Task UpdateCompanyAsync(CompanyDTO company, UserInfo userInfo)
