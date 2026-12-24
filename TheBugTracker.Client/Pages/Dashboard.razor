@@ -311,20 +311,24 @@
     private bool isLoading = true;
     private DashboardDTO? data;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        userInfo ??= await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
-
-        try
+        if (firstRender)
         {
-            data = await CompanyService.GetDashboardDataAsync(userInfo!);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex);
-            SnackBar.Add("Failed to load dashboard data!", Severity.Error);
-        }
+            userInfo ??= await UserInfoHelper.GetUserInfoAsync(AuthStateTask);
 
-        isLoading = false;
+            try
+            {
+                data = await CompanyService.GetDashboardDataAsync(userInfo!);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex);
+                SnackBar.Add("Failed to load dashboard data!", Severity.Error);
+            }
+
+            isLoading = false;
+            StateHasChanged();
+        }
     }
 }
