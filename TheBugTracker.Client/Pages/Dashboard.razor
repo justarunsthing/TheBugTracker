@@ -150,7 +150,7 @@
                 </MudSimpleTable>
             </MudPaper>
 
-            @* Chart: tickets over time / chart: tickets by priority *@
+            @* Chart: tickets over time / Chart: tickets by priority *@
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <MudPaper Class="p-3 h-100">
@@ -189,7 +189,7 @@
                 </div>
             </div>
 
-            @* Table: upcoming project deadlines / chart: projects by priority *@
+            @* Table: upcoming project deadlines / Chart: projects by priority *@
             <div class="row g-3">
                 <div class="col-12 col-md-6 col-lg-7 col-xl-8">
                     <MudPaper Class="p-3 h-100">
@@ -241,6 +241,25 @@
                                                             PointColor="@(ppc => $"var(--mud-palette-{ppc.Priority.GetColor()})".ToLower())" />
                             </ApexCharts.ApexChart>
                         </div>
+                    </MudPaper>
+                </div>
+            </div>
+
+            @* Chart: tickets by status / Chart: tickets by project *@
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <MudPaper Class="p-3 h-100">
+                        <MudText Typo="Typo.h6" GutterBottom>
+                            Tickets by Status
+                        </MudText>
+                        <ApexCharts.ApexChart TItem="TicketStatusCount">
+                            <ApexCharts.ApexPointSeries Items="data.TicketsByStatus"
+                                                        XValue="tsc => tsc.Status.GetDisplayName()"
+                                                        YValue="tsc => tsc.Count"
+                                                        Name="Tickets"
+                                                        SeriesType="ApexCharts.SeriesType.Donut"
+                                                        PointColor="@(tsc => $"var(--mud-palette-{tsc.Status.GetColor()})".ToLower())" />
+                        </ApexCharts.ApexChart>
                     </MudPaper>
                 </div>
             </div>
