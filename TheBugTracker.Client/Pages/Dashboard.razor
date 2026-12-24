@@ -247,18 +247,35 @@
 
             @* Chart: tickets by status / Chart: tickets by project *@
             <div class="row g-3">
-                <div class="col-12 col-md-6">
-                    <MudPaper Class="p-3 h-100">
+                <div class="col-12 col-md-6 col-xl-5">
+                    <MudPaper Class="p-3 h-100 vstack">
                         <MudText Typo="Typo.h6" GutterBottom>
                             Tickets by Status
                         </MudText>
-                        <ApexCharts.ApexChart TItem="TicketStatusCount">
-                            <ApexCharts.ApexPointSeries Items="data.TicketsByStatus"
-                                                        XValue="tsc => tsc.Status.GetDisplayName()"
-                                                        YValue="tsc => tsc.Count"
+                        <div class="my-auto">
+                            <ApexCharts.ApexChart TItem="TicketStatusCount">
+                                <ApexCharts.ApexPointSeries Items="data.TicketsByStatus"
+                                                            XValue="tsc => tsc.Status.GetDisplayName()"
+                                                            YValue="tsc => tsc.Count"
+                                                            Name="Tickets"
+                                                            SeriesType="ApexCharts.SeriesType.Donut"
+                                                            PointColor="@(tsc => $"var(--mud-palette-{tsc.Status.GetColor()})".ToLower())" />
+                            </ApexCharts.ApexChart>
+                        </div>
+                    </MudPaper>
+                </div>
+                <div class="col-12 col-md-6 col-xl-7">
+                    <MudPaper Class="p-3 h-100">
+                        <MudText Typo="Typo.h6" GutterBottom>
+                            Tickets by Projects
+                        </MudText>
+                        <ApexCharts.ApexChart TItem="ProjectTicketCount"
+                                              Options="ticketsByProjectOptions">
+                            <ApexCharts.ApexPointSeries Items="data.TicketsByProject"
+                                                        XValue="ptc => ptc.ProjectName"
+                                                        YValue="ptc => ptc.Count"
                                                         Name="Tickets"
-                                                        SeriesType="ApexCharts.SeriesType.Donut"
-                                                        PointColor="@(tsc => $"var(--mud-palette-{tsc.Status.GetColor()})".ToLower())" />
+                                                        SeriesType="ApexCharts.SeriesType.Bar" />
                         </ApexCharts.ApexChart>
                     </MudPaper>
                 </div>
@@ -267,7 +284,7 @@
     }
 </MudContainer>
 
-@code {
+    @code {
     [CascadingParameter]
     public Task<AuthenticationState> AuthStateTask { get; set; } = default!;
     private UserInfo? userInfo;
@@ -276,6 +293,19 @@
     {
         new BreadcrumbItem("Home", href: "/"),
         new BreadcrumbItem("Dashboard", href: null, disabled: true)
+    };
+
+    private static ApexCharts.ApexChartOptions<ProjectTicketCount> ticketsByProjectOptions = new()
+    {
+        Xaxis = new ApexCharts.XAxis()
+        {
+            Labels = new ApexCharts.XAxisLabels()
+            {
+                Trim = true,
+                Rotate = 0,
+                HideOverlappingLabels = false
+            }
+        }
     };
 
     private bool isLoading = true;
