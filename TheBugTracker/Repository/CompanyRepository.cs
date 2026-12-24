@@ -131,6 +131,11 @@ namespace TheBugTracker.Repository
                 .Select(group => new ProjectPriorityCount(group.Key, group.Count()))
                 .ToListAsync();
 
+            List<TicketStatusCount> ticketsByStatus = await companyTickets
+                .GroupBy(t => t.Status)
+                .Select(group => new TicketStatusCount(group.Key, group.Count()))
+                .ToListAsync();
+
             DashboardDTO result = new()
             {
                 TotalProjectCount = totalProjectCount,
@@ -142,7 +147,8 @@ namespace TheBugTracker.Repository
                 ResolvedOverTime = resolvedOverTime,
                 TicketsByPriority = ticketsByPriority,
                 RecentDeadlines = recentDeadlines,
-                ProjectsByPriority = projectsByPriority
+                ProjectsByPriority = projectsByPriority,
+                TicketsByStatus = ticketsByStatus
             };
 
             return result;
