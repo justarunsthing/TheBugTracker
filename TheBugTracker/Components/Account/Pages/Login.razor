@@ -3,6 +3,8 @@
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Authentication
 @using Microsoft.AspNetCore.Identity
+@using TheBugTracker.Client.Enums
+@using TheBugTracker.Client.Extensions
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
@@ -67,11 +69,41 @@
                        Variant="Variant.Filled">
                 Log in
             </MudButton>
-
-            <MudDivider DividerType="DividerType.FullWidth"
-                        Light
-                        Class="my-3" />
         </EditForm>
+
+        <MudDivider DividerType="DividerType.FullWidth"
+                    Light
+                    Class="my-3" />
+
+        <form @formname="demoLogin"
+              @onsubmit="LoginDemoUser"
+              class="vstack gap-2"
+              method="post">
+
+            <AntiforgeryToken />
+
+            <MudText Typo="Typo.h6">
+                Login as Demo User
+            </MudText>
+
+            @foreach (Role role in Enum.GetValues<Role>())
+            {
+                if (role == Role.DemoUser)
+                    continue;
+
+                <MudButton Variant="Variant.Outlined"
+                            value="@role"
+                            name="Input.DemoRole"
+                            ButtonType="ButtonType.Submit">
+                    @role.GetDisplayName()
+                </MudButton>
+            }
+        </form>
+
+        <MudDivider DividerType="DividerType.FullWidth"
+                    Light
+                    Class="my-3" />
+
         <div class="vstack gap-2 align-items-center">
             <MudButton Href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))"
                        Variant="Variant.Text">
@@ -124,6 +156,7 @@
         }
 
         SignInResult result;
+
         if (!string.IsNullOrEmpty(Input.Passkey?.CredentialJson))
         {
             // When performing passkey sign-in, don't perform form validation.
@@ -164,6 +197,32 @@
         }
     }
 
+    public async Task LoginDemoUser()
+    {
+        string demoEmail = Input.DemoRole switch
+        {
+            Role.Admin => "demoadmin@bugtracker.com",
+            Role.ProjectManager => "demopm@bugtracker.com",
+            Role.Developer => "demodev@bugtracker.com",
+            Role.Submitter => "demosub@bugtracker.com",
+            _ => ""
+        };
+
+        ApplicationUser? demoUser = await SignInManager.UserManager.FindByEmailAsync(demoEmail);
+
+        if (demoUser is not null)
+        {
+            await SignInManager.SignInAsync(demoUser, isPersistent: false);
+
+            Logger.LogInformation($"{Input.DemoRole} Demo User logged in.");
+            RedirectManager.RedirectTo(ReturnUrl);
+        }
+        else
+        {
+            errorMessage = "Error: Invalid login attempt.";
+        }
+    }
+
     private sealed class InputModel
     {
         [Required]
@@ -178,5 +237,7 @@
         public bool RememberMe { get; set; }
 
         public PasskeyInputModel? Passkey { get; set; }
+
+        public Role? DemoRole { get; set; }
     }
 }
