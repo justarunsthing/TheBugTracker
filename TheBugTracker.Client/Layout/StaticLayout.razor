@@ -4,7 +4,7 @@
 <MudThemeProvider Theme="MainLayout.Theme" />
 
 <MudLayout>
-    <MudAppBar Elevation="1">
+    <MudAppBar Elevation="1" Fixed="false">
         <div class="d-flex justify-content-between align-items-center w-100">
             <a href="/">
                 <img src="img/app-logo.svg" height="30" />
@@ -50,7 +50,7 @@
             </div>
         </div>
     </MudAppBar>
-    <MudMainContent Class="h-100 d-flex flex-column">
+    <MudMainContent Class="h-100 d-flex flex-column pt-0">
         <main class="flex-grow-1 pb-3">
             @Body
         </main>

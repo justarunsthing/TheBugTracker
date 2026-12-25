@@ -1,1 +1,60 @@
-﻿
+﻿#hero {
+    background-image: url(img/hero-image.jpg);
+    background-size: cover;
+    background-position: center center;
+    min-height: calc(100vh - var(--mud-appbar-height));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    backdrop-filter: blur(1px);
+
+    --dark: rgba(0, 0, 0, 0.8);
+    background: linear-gradient(
+        to bottom,
+        var(--dark),
+        transparent,
+        var(--dark)
+    );
+}
+
+::deep#hero>.mud-container {
+    z-index: 2;
+    position: relative;
+    flex-grow: 1;
+}
+
+#logo {
+    max-width: 100%;
+    max-height: 200px;
+}
+
+#cta {
+    font-size: 1.5rem;
+    font-weight: lighter;
+}
+
+::deep#cta a {
+    font-size: 1.25rem;
+}
+
+#scroll-next {
+    z-index: 2;
+    position: relative;
+    padding: 2rem;
+}
+
+::deep#scroll-next svg {
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.15s ease-in;
+}
+
+    ::deep#scroll-next svg:hover {
+        color: rgba(255, 255, 255, 1);
+    }

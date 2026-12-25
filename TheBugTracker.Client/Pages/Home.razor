@@ -3,39 +3,48 @@
 
 <PageTitle>Home | The Bug Tracker</PageTitle>
 
-<div class="p-3">
-    <h5>Welcome to The Bug Tracker</h5>
+<div id="hero">
+    <MudContainer MaxWidth="MaxWidth.Medium" Class="d-flex flex-column justify-content-center">
+        <div class="text-center">
+            <img src="img/app-logo.svg" id="logo" />
+        </div>
+        <div id="cta" class="row g-3 text-light mt-3">
+            <div class="col-md-7 text-center text-md-start">
+                Streamline your development process with the ultimate
+                project management solution designed to help you identify,
+                prioritize, and resolve issues faster than ever. Start
+                enhancing your team's productivity today!
+            </div>
+            <div class="col-md-5 d-flex justify-content-center align-items-center">
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Secondary"
+                           Href="account/login"
+                           Size="Size.Large"
+                           EndIcon="@Icons.Material.Filled.DoubleArrow">
+
+                    <span class="px-4">
+                        Try it Now
+                    </span>
+                </MudButton>
+            </div>
+        </div>
+    </MudContainer>
+    <div id="scroll-next" class="text-center">
+        <a href="#tech">
+            <MudIcon Icon="@Icons.Material.Filled.ArrowDownward"
+                     Size="Size.Large" />
+        </a>
+    </div>
 </div>
+<section id="tech">
+    @* Technologies used *@
 
-<MudPaper Class="p-3 my-3">
-    <MudButton Color="Color.Primary" Variant="Variant.Filled">Primary Button</MudButton>
-    <MudButton Color="Color.Secondary" Variant="Variant.Filled">Secondary Button</MudButton>
-    <MudButton Color="Color.Tertiary" Variant="Variant.Filled">Tertiary Button</MudButton>
-    <MudButton Color="Color.Success" Variant="Variant.Filled">Success Button</MudButton>
-    <MudButton Color="Color.Info" Variant="Variant.Filled">Info Button</MudButton>
-    <MudButton Color="Color.Warning" Variant="Variant.Filled">Warning Button</MudButton>
-    <MudButton Color="Color.Error" Variant="Variant.Filled">Error Button</MudButton>
-    <MudButton Color="Color.Dark" Variant="Variant.Filled">Dark Button</MudButton>
-</MudPaper>
+</section>
+<section id="features">
+    @* Feature highlights *@
 
-<MudPaper Class="p-3 my-3">
-    <MudButton Color="Color.Primary" Variant="Variant.Outlined">Primary Button</MudButton>
-    <MudButton Color="Color.Secondary" Variant="Variant.Outlined">Secondary Button</MudButton>
-    <MudButton Color="Color.Tertiary" Variant="Variant.Outlined">Tertiary Button</MudButton>
-    <MudButton Color="Color.Success" Variant="Variant.Outlined">Success Button</MudButton>
-    <MudButton Color="Color.Info" Variant="Variant.Outlined">Info Button</MudButton>
-    <MudButton Color="Color.Warning" Variant="Variant.Outlined">Warning Button</MudButton>
-    <MudButton Color="Color.Error" Variant="Variant.Outlined">Error Button</MudButton>
-    <MudButton Color="Color.Dark" Variant="Variant.Outlined">Dark Button</MudButton>
-</MudPaper>
+</section>
+<section id="demo">
+    @* Demo login *@
 
-<MudPaper Class="p-3 my-3">
-    <MudButton Color="Color.Primary" Variant="Variant.Text">Primary Button</MudButton>
-    <MudButton Color="Color.Secondary" Variant="Variant.Text">Secondary Button</MudButton>
-    <MudButton Color="Color.Tertiary" Variant="Variant.Text">Tertiary Button</MudButton>
-    <MudButton Color="Color.Success" Variant="Variant.Text">Success Button</MudButton>
-    <MudButton Color="Color.Info" Variant="Variant.Text">Info Button</MudButton>
-    <MudButton Color="Color.Warning" Variant="Variant.Text">Warning Button</MudButton>
-    <MudButton Color="Color.Error" Variant="Variant.Text">Error Button</MudButton>
-    <MudButton Color="Color.Dark" Variant="Variant.Text">Dark Button</MudButton>
-</MudPaper>
+</section>
