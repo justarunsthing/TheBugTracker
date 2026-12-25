@@ -28,7 +28,7 @@
         <Routes @rendermode="RenderModeForPage" />
         <ReconnectModal />
         <!-- Bootstrap script -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>    <!-- Dev icons-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
         <script src="@Assets["_framework/blazor.web.js"]"></script>
         <script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script>
         <script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
@@ -39,7 +39,8 @@
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
-    private IComponentRenderMode? RenderModeForPage => HttpContext.Request.Path.StartsWithSegments("/Account")
-        ? null
-        : InteractiveServer;
+    private IComponentRenderMode? RenderModeForPage => 
+        (HttpContext.Request.Path.StartsWithSegments("/Account") || HttpContext.Request.Path == "/")
+            ? null // static render
+            : InteractiveAuto;
 }
