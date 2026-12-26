@@ -58,3 +58,10 @@
     ::deep#scroll-next svg:hover {
         color: rgba(255, 255, 255, 1);
     }
+
+section {
+    padding: 6rem 0;
+}
+    section:nth-child(even){
+        background-color: var(--mud-palette-primary-hover);
+    }

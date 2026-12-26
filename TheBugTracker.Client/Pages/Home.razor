@@ -4,7 +4,7 @@
 <PageTitle>Home | The Bug Tracker</PageTitle>
 
 <div id="hero">
-    <MudContainer MaxWidth="MaxWidth.Medium" Class="d-flex flex-column justify-content-center">
+    <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-5 d-flex flex-column justify-content-center">
         <div class="text-center">
             <img src="img/app-logo.svg" id="logo" />
         </div>
@@ -37,8 +37,39 @@
     </div>
 </div>
 <section id="tech">
-    @* Technologies used *@
-
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudText Typo="Typo.h4" GutterBottom>
+            Cutting Edge Technology
+        </MudText>
+        <MudText Typo="Typo.body1">
+            Built with the latest technology to provide a seamless user experience,
+            our platform ensures lightning-fast performance, robust scalability,
+            and secure collaboration. From intuitive interfaces to powerful integrations,
+            everything is designed to keep your workflow smooth and efficient.
+        </MudText>
+        <div class="hstack flex-wrap gap-1">
+            @foreach (Technology tech in technologies)
+            {
+                <a href="@tech.Url" target="_blank">
+                    <MudChip T="string"
+                             Size="Size.Large"
+                             Color="Color.Dark">
+                        <AvatarContent>
+                            <MudAvatar>
+                                <MudImage Src="@tech.Image" />
+                            </MudAvatar>
+                        </AvatarContent>
+                        <ChildContent>
+                            @tech.Name
+                        </ChildContent>
+                    </MudChip>
+                </a>
+            }
+        </div>
+    </MudContainer>
+</section>
+<section id="portfolio">
+    @* Portfolio *@
 </section>
 <section id="features">
     @* Feature highlights *@
@@ -48,3 +79,70 @@
     @* Demo login *@
 
 </section>
+
+@code {
+    private record Technology(string Name, string Image, string Url);
+    private static List<Technology> technologies = new()
+    {
+        new Technology(
+            Name: "Blazor",
+            Image: "img/logos/blazor-original.svg",
+            Url: "https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor"
+        ),
+        new Technology(
+            Name: "ASP.NET Core",
+            Image: "img/logos/dotnetcore-original.svg",
+            Url: "https://dotnet.microsoft.com/en-us/apps/aspnet"
+        ),
+        new Technology(
+            Name: "Web API",
+            Image: "img/logos/dot-net-plain.svg",
+            Url: "https://dotnet.microsoft.com/en-us/apps/aspnet/apis"
+        ),
+        new Technology(
+            Name: "PostgreSQL",
+            Image: "img/logos/postgresql-original.svg",
+            Url: "https://postgresql.org"
+        ),
+        new Technology(
+            Name: "WebAssembly",
+            Image: "img/logos/wasm-original.svg",
+            Url: "https://webassembly.org"
+        ),
+        new Technology(
+            Name: "SignalR",
+            Image: "img/logos/icon-tech-signalR.webp",
+            Url: "https://dotnet.microsoft.com/en-us/apps/aspnet/signalr"
+        ),        
+        new Technology(
+            Name: "Bootstrap",
+            Image: "img/logos/bootstrap-original.svg",
+            Url: "https://getbootstrap.com"
+        ),
+        new Technology(
+            Name: "MudBlazor",
+            Image: "img/logos/mudblazor.svg",
+            Url: "https://mudblazor.com"
+        ),
+        new Technology(
+            Name: "Railway",
+            Image: "img/logos/railway-original.svg",
+            Url: "https://railway.com"
+        ),
+        new Technology(
+            Name: "SendGrid",
+            Image: "img/logos/sendgrid-1-logo-png-transparent.png",
+            Url: "https://sendgrid.com"
+        ),
+        new Technology(
+            Name: "Apex Charts",
+            Image: "img/logos/apexchart_logo.png",
+            Url: "https://apexcharts.com"
+        ),
+        new Technology(
+            Name: "Scalar API Docs",
+            Image: "img/logos/scalar.svg",
+            Url: "https://scalar.com"
+        )
+    };
+}
