@@ -223,8 +223,32 @@
 
 </section>
 <section id="demo">
-    @* Demo login *@
-
+    <MudContainer MaxWidth="MaxWidth.Medium">
+        <MudText Typo="Typo.h4" GutterBottom>
+            Ready to Check it Out?
+        </MudText>
+        <MudText Typo="Typo.body1" GutterBottom>
+            Experience the power of The Bug Tracker firsthand! Register
+            your company today to get started or log in as a demo user
+            to explore all the features and see how it can transform your
+            workflow.
+        </MudText>
+        <div class="d-flex justify-content-center align-items-center gap-3 my-4">
+            <MudButton Variant="Variant.Filled"
+                       Size="Size.Large"
+                       Color="Color.Primary"
+                       Href="account/register">
+                Register
+            </MudButton>
+            <MudDivider Light DividerType="DividerType.Middle" FlexItem Vertical />
+            <MudButton Variant="Variant.Filled"
+                       Size="Size.Large"
+                       Color="Color.Secondary"
+                       Href="account/login">
+                Demo Login
+            </MudButton>
+        </div>
+    </MudContainer>
 </section>
 
 @code {
