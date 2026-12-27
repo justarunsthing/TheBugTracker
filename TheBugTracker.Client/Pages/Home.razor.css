@@ -65,3 +65,32 @@ section {
     section:nth-child(even){
         background-color: var(--mud-palette-primary-hover);
     }
+
+::deep .feature {
+    padding: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+::deep .feature:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+::deep .feature .description {
+    flex-grow: 1;
+}
+
+::deep .feature .screenshot {
+    max-height: 240px;
+    width: auto;
+    border-radius: var(--mud-default-borderradius);
+    box-shadow: var(--mud-elevation-4);
+}
+
+@media (max-width: 768px) {
+    ::deep .feature,
+    ::deep .feature:nth-child(even) {
+        flex-direction: column;
+    }
+}

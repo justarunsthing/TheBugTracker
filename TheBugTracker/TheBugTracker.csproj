@@ -27,4 +27,8 @@
     <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="10.0.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\img\screenshots\" />
+  </ItemGroup>
+
 </Project>
