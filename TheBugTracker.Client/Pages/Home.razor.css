@@ -92,5 +92,6 @@ section {
     ::deep .feature,
     ::deep .feature:nth-child(even) {
         flex-direction: column;
+        align-items: center;
     }
 }
