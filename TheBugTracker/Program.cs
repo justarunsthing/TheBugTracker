@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Components.Authorization;
+﻿using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
@@ -33,7 +33,7 @@ builder.Services.AddSwaggerGen(options =>
         Title = "The Bug Tracker API",
         Version = "v1",
         Description = """
-                      <img src="/img/app-logo.svg" height="120" />
+                      <img src="/img/app-logo-dark.svg" height="120" />
 
                       This API is used by The Bug Tracker application when executing 
                       in WebAssembly to interact with the server.
@@ -170,7 +170,7 @@ else
 app.UseSwagger(options => options.RouteTemplate = "/openapi/{documentName}.json");
 app.MapScalarApiReference(options =>
 {
-    options.WithFavicon("/img/arunpun-favicon.png")
+    options.WithFavicon("/img/favicon.png")
            .WithTitle("API Specification | The Bug Tracker")
            .WithTheme(ScalarTheme.BluePlanet);
 }); // URL: /scalar/v1

@@ -15,11 +15,11 @@
     inset: 0;
     backdrop-filter: blur(1px);
 
-    --dark: rgba(0, 0, 0, 0.8);
+    --dark: rgba(10, 20, 32, 0.9);
     background: linear-gradient(
         to bottom,
         var(--dark),
-        transparent,
+        rgba(20, 45, 70, 0.45),
         var(--dark)
     );
 }

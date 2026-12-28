@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --cf-title-font: 'Bebas Neue', sans-serif;
     --cf-body-font: 'Montserrat', sans-serif;
     --cf-dark-color: #212121;
@@ -29,7 +29,7 @@ body {
 /* Default Blazor style */
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #1F6F9F;
 }
 
 .content {
@@ -74,3 +74,8 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+/* Face lift */
+.mud-drawer .mud-nav-link { margin: 2px 8px; width: calc(100% - 16px); border-radius: 8px; }
+.mud-drawer .mud-nav-link.active:not(.mud-nav-link-disabled) { background-color: #E8EDF2; color: #263747; font-weight: 700; box-shadow: inset 3px 0 0 #FF9416; }
+.mud-main-content .mud-paper.mud-elevation-1 { border: 1px solid var(--mud-palette-lines-default); box-shadow: none; }
+h1, h2, h3, h4, h5, h6, .mud-typography-h4, .mud-typography-h5, .mud-typography-h6 { letter-spacing: -0.01em; }
