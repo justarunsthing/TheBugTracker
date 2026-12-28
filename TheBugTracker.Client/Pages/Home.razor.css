@@ -102,6 +102,7 @@ section {
     padding: 1rem;
     margin-top: 1rem;
     display: flex;
+    align-items: center;
     gap: 1rem;
 }
 
@@ -110,21 +111,37 @@ section {
 }
 
 ::deep .feature .description {
-    flex-grow: 1;
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 ::deep .feature .screenshot {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
     max-height: 240px;
     width: auto;
-    max-width: 100%;
+    height: auto;
+    object-fit: contain;
     border-radius: var(--mud-default-borderradius);
     box-shadow: var(--mud-elevation-4);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991.98px) {
     ::deep .feature,
     ::deep .feature:nth-child(even) {
         flex-direction: column;
-        align-items: center;
+        align-items: stretch;
+    }
+
+    ::deep .feature .description,
+    ::deep .feature .screenshot {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    ::deep .feature .screenshot {
+        max-height: none;
     }
 }
