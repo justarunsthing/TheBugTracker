@@ -22,78 +22,78 @@ erDiagram
     Attachments }o--|| Uploads : "UploadId CASCADE"
 
     Companies {
-        int Id PK
+        int Id "PK"
         text Name
     }
 
     Projects {
-        int Id PK
+        int Id "PK"
         text Name "required"
         text Description "required"
         timestamptz Created
         timestamptz StartDate
         timestamptz EndDate
-        int Priority "0 Low .. 3 Urgent"
+        int Priority "0 Low to 3 Urgent"
         bool IsArchived
-        int CompanyId FK
+        int CompanyId "FK"
     }
 
     ApplicationUserProject {
-        text MembersId PK_FK
-        int ProjectsId PK_FK
+        text MembersId "PK FK"
+        int ProjectsId "PK FK"
     }
 
     AspNetUsers {
-        text Id PK
+        text Id "PK"
         text FirstName
         text LastName
-        int CompanyId FK
+        int CompanyId "FK"
     }
 
     Tickets {
-        int Id PK
+        int Id "PK"
         text Title "required"
         text Description "required"
         timestamptz Created
         timestamptz Updated "nullable"
         bool IsArchived
         bool IsArchivedByProject
-        int Priority "0 Low .. 3 Urgent"
+        int Priority "0 Low to 3 Urgent"
         int Type "see README enum map"
-        int Status "0 New .. 3 Resolved"
-        int ProjectId FK
-        text SubmitterUserId FK "required"
-        text DeveloperUserId FK "nullable"
+        int Status "0 New to 3 Resolved"
+        int ProjectId "FK"
+        text SubmitterUserId "FK required"
+        text DeveloperUserId "FK nullable"
     }
 
     Comments {
-        int Id PK
+        int Id "PK"
         text Content "required"
         timestamptz Created
-        int TicketId FK
-        text UserId FK
+        int TicketId "FK"
+        text UserId "FK"
     }
 
     TicketHistory {
-        int Id PK
+        int Id "PK"
         text Description "required"
         timestamptz Created
-        int TicketId FK
-        text UserId FK
+        int TicketId "FK"
+        text UserId "FK"
     }
 
     Attachments {
-        int Id PK
+        int Id "PK"
         text FileName "required"
         text Description "nullable"
         timestamptz Created
-        uuid UploadId FK
-        int TicketId FK
-        text UserId FK
+        uuid UploadId "FK"
+        int TicketId "FK"
+        text UserId "FK"
     }
 
     Uploads {
-        uuid Id PK
+        uuid Id "PK"
         bytea Data
         text Type
     }

@@ -17,7 +17,7 @@ GitHub, GitLab, and many Markdown viewers render the Mermaid `erDiagram` blocks.
 
 ## Notation
 
-- `PK` primary key, `FK` foreign key, `UK` unique key
+- Attribute comments mark keys: `PK` primary key, `FK` foreign key, `UK` unique key. Keys are written inside quotes because GitHub's Mermaid build rejects bare `PK` / `FK` tokens.
 - `||` exactly one, `o|` zero or one, `o{` zero or more, `|{` one or more
 - Cascade delete is noted on relationship lines where the migration sets `ON DELETE CASCADE`
 

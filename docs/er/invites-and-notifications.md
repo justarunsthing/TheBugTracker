@@ -15,30 +15,30 @@ erDiagram
     Tickets |o--o{ Notifications : "TicketId"
 
     Companies {
-        int Id PK
+        int Id "PK"
         text Name
     }
 
     Projects {
-        int Id PK
+        int Id "PK"
         text Name
-        int CompanyId FK
+        int CompanyId "FK"
     }
 
     Tickets {
-        int Id PK
+        int Id "PK"
         text Title
-        int ProjectId FK
+        int ProjectId "FK"
     }
 
     AspNetUsers {
-        text Id PK
+        text Id "PK"
         text Email
-        int CompanyId FK
+        int CompanyId "FK"
     }
 
     Invites {
-        int Id PK
+        int Id "PK"
         timestamptz InviteDate
         timestamptz JoinDate "nullable until accepted"
         uuid CompanyToken
@@ -47,23 +47,23 @@ erDiagram
         text InviteeLastName "required"
         text Message "nullable"
         bool IsValid
-        int CompanyId FK
-        int ProjectId FK
-        text InvitorId FK "nullable"
-        text InviteeId FK "nullable until registered"
+        int CompanyId "FK"
+        int ProjectId "FK"
+        text InvitorId "FK nullable"
+        text InviteeId "FK nullable until registered"
     }
 
     Notifications {
-        int Id PK
+        int Id "PK"
         text Title "required"
         text Message "required"
         timestamptz Created
-        int Type "0 Company, 1 Project, 2 Ticket"
+        int Type "0 Company 1 Project 2 Ticket"
         bool HasBeenViewed
-        int TicketId FK "nullable"
-        int ProjectId FK "nullable"
-        text RecipientId FK "required"
-        text SenderId FK "required"
+        int TicketId "FK nullable"
+        int ProjectId "FK nullable"
+        text RecipientId "FK required"
+        text SenderId "FK required"
     }
 ```
 

@@ -15,31 +15,31 @@ erDiagram
     AspNetUsers }o--o| Uploads : "ProfilePictureId"
 
     Companies {
-        int Id PK
+        int Id "PK"
         text Name
     }
 
     Uploads {
-        uuid Id PK
+        uuid Id "PK"
         bytea Data
         text Type
     }
 
     AspNetUsers {
-        text Id PK
+        text Id "PK"
         text FirstName
         text LastName
-        uuid ProfilePictureId FK
-        int CompanyId FK
-        varchar UserName
-        varchar NormalizedUserName UK
-        varchar Email
-        varchar NormalizedEmail
+        uuid ProfilePictureId "FK"
+        int CompanyId "FK"
+        varchar UserName "max 256"
+        varchar NormalizedUserName "UK max 256"
+        varchar Email "max 256"
+        varchar NormalizedEmail "indexed max 256"
         bool EmailConfirmed
         text PasswordHash
         text SecurityStamp
         text ConcurrencyStamp
-        varchar PhoneNumber
+        varchar PhoneNumber "max 256"
         bool PhoneNumberConfirmed
         bool TwoFactorEnabled
         timestamptz LockoutEnd
@@ -48,48 +48,48 @@ erDiagram
     }
 
     AspNetRoles {
-        text Id PK
+        text Id "PK"
         varchar Name "max 256"
-        varchar NormalizedName UK "max 256"
+        varchar NormalizedName "UK max 256"
         text ConcurrencyStamp
     }
 
     AspNetUserRoles {
-        text UserId PK_FK
-        text RoleId PK_FK
+        text UserId "PK FK"
+        text RoleId "PK FK"
     }
 
     AspNetUserClaims {
-        int Id PK
-        text UserId FK
+        int Id "PK"
+        text UserId "FK"
         text ClaimType
         text ClaimValue
     }
 
     AspNetRoleClaims {
-        int Id PK
-        text RoleId FK
+        int Id "PK"
+        text RoleId "FK"
         text ClaimType
         text ClaimValue
     }
 
     AspNetUserLogins {
-        varchar LoginProvider PK "max 128"
-        varchar ProviderKey PK "max 128"
+        varchar LoginProvider "PK max 128"
+        varchar ProviderKey "PK max 128"
         text ProviderDisplayName
-        text UserId FK
+        text UserId "FK"
     }
 
     AspNetUserTokens {
-        text UserId PK_FK
-        varchar LoginProvider PK "max 128"
-        varchar Name PK "max 128"
+        text UserId "PK FK"
+        varchar LoginProvider "PK max 128"
+        varchar Name "PK max 128"
         text Value
     }
 
     AspNetUserPasskeys {
-        bytea CredentialId PK "max 1024"
-        text UserId FK
+        bytea CredentialId "PK max 1024"
+        text UserId "FK"
         jsonb Data "owned passkey payload"
     }
 ```

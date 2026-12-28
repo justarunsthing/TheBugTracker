@@ -14,22 +14,22 @@ erDiagram
     Projects ||--o{ ApplicationUserProject : "ProjectsId CASCADE"
 
     Companies {
-        int Id PK
+        int Id "PK"
         text Name "required"
         text Description "nullable"
-        uuid ImageId FK "nullable"
+        uuid ImageId "FK nullable"
     }
 
     AspNetUsers {
-        text Id PK
+        text Id "PK"
         text FirstName "required"
         text LastName "required"
-        uuid ProfilePictureId FK "nullable"
-        int CompanyId FK "required"
+        uuid ProfilePictureId "FK nullable"
+        int CompanyId "FK required"
         varchar UserName "max 256"
-        varchar NormalizedUserName UK "max 256"
+        varchar NormalizedUserName "UK max 256"
         varchar Email "max 256"
-        varchar NormalizedEmail "max 256, indexed"
+        varchar NormalizedEmail "UK indexed max 256"
         bool EmailConfirmed
         text PasswordHash
         text SecurityStamp
@@ -43,25 +43,25 @@ erDiagram
     }
 
     Uploads {
-        uuid Id PK
+        uuid Id "PK"
         bytea Data "required"
-        text Type "MIME type, required"
+        text Type "MIME type required"
     }
 
     Projects {
-        int Id PK
+        int Id "PK"
         text Name
-        int CompanyId FK
+        int CompanyId "FK"
     }
 
     ApplicationUserProject {
-        text MembersId PK_FK
-        int ProjectsId PK_FK
+        text MembersId "PK FK"
+        int ProjectsId "PK FK"
     }
 
     Invites {
-        int Id PK
-        int CompanyId FK
+        int Id "PK"
+        int CompanyId "FK"
     }
 ```
 

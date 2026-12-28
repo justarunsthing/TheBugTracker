@@ -33,89 +33,89 @@ erDiagram
     Attachments }o--|| Uploads : "file (CASCADE)"
 
     Companies {
-        int Id PK
+        int Id "PK"
         text Name
         text Description
-        uuid ImageId FK
+        uuid ImageId "FK"
     }
 
     AspNetUsers {
-        text Id PK
+        text Id "PK"
         text FirstName
         text LastName
-        uuid ProfilePictureId FK
-        int CompanyId FK
+        uuid ProfilePictureId "FK"
+        int CompanyId "FK"
         varchar Email
     }
 
     Projects {
-        int Id PK
+        int Id "PK"
         text Name
-        int CompanyId FK
+        int CompanyId "FK"
         int Priority
         bool IsArchived
     }
 
     ApplicationUserProject {
-        text MembersId PK_FK
-        int ProjectsId PK_FK
+        text MembersId "PK FK"
+        int ProjectsId "PK FK"
     }
 
     Tickets {
-        int Id PK
+        int Id "PK"
         text Title
-        int ProjectId FK
-        text SubmitterUserId FK
-        text DeveloperUserId FK
+        int ProjectId "FK"
+        text SubmitterUserId "FK"
+        text DeveloperUserId "FK"
         int Status
         int Priority
         int Type
     }
 
     Comments {
-        int Id PK
-        int TicketId FK
-        text UserId FK
+        int Id "PK"
+        int TicketId "FK"
+        text UserId "FK"
         text Content
     }
 
     TicketHistory {
-        int Id PK
-        int TicketId FK
-        text UserId FK
+        int Id "PK"
+        int TicketId "FK"
+        text UserId "FK"
         text Description
     }
 
     Attachments {
-        int Id PK
-        int TicketId FK
-        uuid UploadId FK
-        text UserId FK
+        int Id "PK"
+        int TicketId "FK"
+        uuid UploadId "FK"
+        text UserId "FK"
         text FileName
     }
 
     Uploads {
-        uuid Id PK
+        uuid Id "PK"
         bytea Data
         text Type
     }
 
     Invites {
-        int Id PK
-        int CompanyId FK
-        int ProjectId FK
-        text InvitorId FK
-        text InviteeId FK
+        int Id "PK"
+        int CompanyId "FK"
+        int ProjectId "FK"
+        text InvitorId "FK"
+        text InviteeId "FK"
         text InviteeEmail
         bool IsValid
     }
 
     Notifications {
-        int Id PK
-        text RecipientId FK
-        text SenderId FK
-        int ProjectId FK
-        int TicketId FK
+        int Id "PK"
+        text RecipientId "FK"
+        text SenderId "FK"
+        int ProjectId "FK"
+        int TicketId "FK"
         int Type
         bool HasBeenViewed
     }
