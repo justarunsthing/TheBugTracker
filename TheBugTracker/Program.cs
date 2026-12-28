@@ -129,8 +129,8 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     .AddSignInManager()
     .AddDefaultTokenProviders();
 
-builder.Services.AddSingleton<IEmailSender<ApplicationUser>, SendGridService>();
-builder.Services.AddSingleton<IEmailSender, SendGridService>();
+builder.Services.AddSingleton<IEmailSender<ApplicationUser>, BrevoService>();
+builder.Services.AddSingleton<IEmailSender, BrevoService>();
 
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<IProjectDTOService, ProjectDTOService>();
