@@ -1,0 +1,197 @@
+// TheBugTracker PostgreSQL schema
+// Source: TheBugTracker/Data/Migrations/20260321095145_001_initial.cs
+// Paste into https://dbdiagram.io to render.
+
+Project bugtracker {
+  database_type: "PostgreSQL"
+  Note: "EF Core migration 001_initial"
+}
+
+Table Uploads {
+  Id uuid [pk]
+  Data bytea [not null]
+  Type text [not null, note: "MIME type"]
+}
+
+Table Companies {
+  Id int [pk, increment]
+  Name text [not null]
+  Description text
+  ImageId uuid [ref: > Uploads.Id]
+}
+
+Table AspNetUsers {
+  Id text [pk]
+  FirstName text [not null]
+  LastName text [not null]
+  ProfilePictureId uuid [ref: > Uploads.Id]
+  CompanyId int [not null, ref: > Companies.Id]
+  UserName varchar(256)
+  NormalizedUserName varchar(256) [unique]
+  Email varchar(256)
+  NormalizedEmail varchar(256)
+  EmailConfirmed boolean [not null]
+  PasswordHash text
+  SecurityStamp text
+  ConcurrencyStamp text
+  PhoneNumber varchar(256)
+  PhoneNumberConfirmed boolean [not null]
+  TwoFactorEnabled boolean [not null]
+  LockoutEnd timestamptz
+  LockoutEnabled boolean [not null]
+  AccessFailedCount int [not null]
+
+  Note: "ApplicationUser. Company delete cascades."
+}
+
+Table AspNetRoles {
+  Id text [pk]
+  Name varchar(256)
+  NormalizedName varchar(256) [unique]
+  ConcurrencyStamp text
+}
+
+Table AspNetUserRoles {
+  UserId text [not null, ref: > AspNetUsers.Id]
+  RoleId text [not null, ref: > AspNetRoles.Id]
+
+  indexes {
+    (UserId, RoleId) [pk]
+  }
+}
+
+Table AspNetUserClaims {
+  Id int [pk, increment]
+  UserId text [not null, ref: > AspNetUsers.Id]
+  ClaimType text
+  ClaimValue text
+}
+
+Table AspNetRoleClaims {
+  Id int [pk, increment]
+  RoleId text [not null, ref: > AspNetRoles.Id]
+  ClaimType text
+  ClaimValue text
+}
+
+Table AspNetUserLogins {
+  LoginProvider varchar(128) [not null]
+  ProviderKey varchar(128) [not null]
+  ProviderDisplayName text
+  UserId text [not null, ref: > AspNetUsers.Id]
+
+  indexes {
+    (LoginProvider, ProviderKey) [pk]
+  }
+}
+
+Table AspNetUserTokens {
+  UserId text [not null, ref: > AspNetUsers.Id]
+  LoginProvider varchar(128) [not null]
+  Name varchar(128) [not null]
+  Value text
+
+  indexes {
+    (UserId, LoginProvider, Name) [pk]
+  }
+}
+
+Table AspNetUserPasskeys {
+  CredentialId bytea [pk, note: "max 1024"]
+  UserId text [not null, ref: > AspNetUsers.Id]
+  Data jsonb [not null]
+}
+
+Table Projects {
+  Id int [pk, increment]
+  Name text [not null]
+  Description text [not null]
+  Created timestamptz [not null]
+  StartDate timestamptz [not null]
+  EndDate timestamptz [not null]
+  Priority int [not null, note: "0 Low, 1 Medium, 2 High, 3 Urgent"]
+  IsArchived boolean [not null]
+  CompanyId int [not null, ref: > Companies.Id]
+}
+
+Table ApplicationUserProject {
+  MembersId text [not null, ref: > AspNetUsers.Id]
+  ProjectsId int [not null, ref: > Projects.Id]
+
+  indexes {
+    (MembersId, ProjectsId) [pk]
+  }
+
+  Note: "Many-to-many project membership. No ProjectManagerId column."
+}
+
+Table Tickets {
+  Id int [pk, increment]
+  Title text [not null]
+  Description text [not null]
+  Created timestamptz [not null]
+  Updated timestamptz
+  IsArchived boolean [not null]
+  IsArchivedByProject boolean [not null]
+  Priority int [not null, note: "0 Low, 1 Medium, 2 High, 3 Urgent"]
+  Type int [not null, note: "0 NewDevelopment, 1 WorkTask, 2 Bug, 3 ChangeRequest, 4 Enhancement, 5 GeneralTask"]
+  Status int [not null, note: "0 New, 1 InDevelopment, 2 Testing, 3 Resolved"]
+  ProjectId int [not null, ref: > Projects.Id]
+  SubmitterUserId text [not null, ref: > AspNetUsers.Id]
+  DeveloperUserId text [ref: > AspNetUsers.Id]
+}
+
+Table Comments {
+  Id int [pk, increment]
+  Content text [not null]
+  Created timestamptz [not null]
+  TicketId int [not null, ref: > Tickets.Id]
+  UserId text [not null, ref: > AspNetUsers.Id]
+}
+
+Table TicketHistory {
+  Id int [pk, increment]
+  Description text [not null]
+  Created timestamptz [not null]
+  TicketId int [not null, ref: > Tickets.Id]
+  UserId text [not null, ref: > AspNetUsers.Id]
+}
+
+Table Attachments {
+  Id int [pk, increment]
+  FileName text [not null]
+  Description text
+  Created timestamptz [not null]
+  UploadId uuid [not null, ref: > Uploads.Id]
+  TicketId int [not null, ref: > Tickets.Id]
+  UserId text [not null, ref: > AspNetUsers.Id]
+}
+
+Table Invites {
+  Id int [pk, increment]
+  InviteDate timestamptz [not null]
+  JoinDate timestamptz
+  CompanyToken uuid [not null]
+  InviteeEmail text [not null]
+  InviteeFirstName text [not null]
+  InviteeLastName text [not null]
+  Message text
+  IsValid boolean [not null]
+  CompanyId int [not null, ref: > Companies.Id]
+  ProjectId int [not null, ref: > Projects.Id]
+  InvitorId text [ref: > AspNetUsers.Id]
+  InviteeId text [ref: > AspNetUsers.Id]
+}
+
+Table Notifications {
+  Id int [pk, increment]
+  Title text [not null]
+  Message text [not null]
+  Created timestamptz [not null]
+  Type int [not null, note: "0 Company, 1 Project, 2 Ticket"]
+  HasBeenViewed boolean [not null]
+  TicketId int [ref: > Tickets.Id]
+  ProjectId int [ref: > Projects.Id]
+  RecipientId text [not null, ref: > AspNetUsers.Id]
+  SenderId text [not null, ref: > AspNetUsers.Id]
+}
