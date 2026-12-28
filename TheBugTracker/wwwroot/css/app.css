@@ -74,8 +74,65 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+.app-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.app-logo-full {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+}
+
+.app-logo-bug {
+    display: block;
+    height: 30px;
+    width: 30px;
+}
+
+.app-wordmark {
+    font-family: Outfit, Figtree, sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.app-wordmark .bug {
+    color: #FF5252;
+}
+
+.app-logo-mark {
+    display: none;
+    height: 30px;
+    width: 30px;
+}
+
+.app-bar-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+@media (max-width: 639.98px) {
+    .app-logo-full {
+        display: none;
+    }
+
+    .app-logo-mark {
+        display: block;
+    }
+}
+
 /* Face lift */
 .mud-drawer .mud-nav-link { margin: 2px 8px; width: calc(100% - 16px); border-radius: 8px; }
-.mud-drawer .mud-nav-link.active:not(.mud-nav-link-disabled) { background-color: #E8EDF2; color: #263747; font-weight: 700; box-shadow: inset 3px 0 0 #FF9416; }
+.mud-drawer .mud-nav-link.active:not(.mud-nav-link-disabled) { background-color: #E8EDF2; color: #263747; font-weight: 700; box-shadow: inset 3px 0 0 #FF5252; }
 .mud-main-content .mud-paper.mud-elevation-1 { border: 1px solid var(--mud-palette-lines-default); box-shadow: none; }
 h1, h2, h3, h4, h5, h6, .mud-typography-h4, .mud-typography-h5, .mud-typography-h6 { letter-spacing: -0.01em; }

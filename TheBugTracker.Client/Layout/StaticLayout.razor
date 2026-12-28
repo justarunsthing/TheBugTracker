@@ -5,11 +5,15 @@
 
 <MudLayout>
     <MudAppBar Elevation="1" Fixed="false">
-        <div class="d-flex justify-content-between align-items-center w-100">
-            <a href="/">
-                <img src="img/app-logo.svg" height="30" />
+        <div class="d-flex justify-content-between align-items-center w-100 gap-2">
+            <a href="/" class="app-brand" aria-label="The Bug Tracker">
+                <span class="app-logo-full">
+                    <img src="img/bug-mark.svg" class="app-logo-bug" height="30" alt="" />
+                    <span class="app-wordmark">The <span class="bug">Bug</span> Tracker</span>
+                </span>
+                <img src="img/favicon.svg" class="app-logo-mark" height="30" alt="" />
             </a>
-            <div>
+            <div class="app-bar-actions">
                 <AuthorizeView>
                     <Authorized>
                         <MudButton Variant="Variant.Text"

@@ -32,7 +32,32 @@
 
 #logo {
     max-width: 100%;
-    max-height: 200px;
+}
+
+.hero-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 100%;
+}
+
+.hero-brand img {
+    width: 88px;
+    height: 88px;
+    flex: none;
+}
+
+.hero-brand .app-wordmark {
+    font-size: clamp(2rem, 6vw, 3.75rem);
+}
+
+@media (max-width: 639.98px) {
+    .hero-brand img {
+        width: 64px;
+        height: 64px;
+    }
 }
 
 #cta {

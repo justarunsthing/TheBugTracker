@@ -13,8 +13,12 @@
 <MudLayout>
     <MudAppBar Elevation="1">
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" />
-        <a href="/">
-            <img src="img/app-logo.svg" height="30" />
+        <a href="/" class="app-brand" aria-label="The Bug Tracker">
+            <span class="app-logo-full">
+                <img src="img/bug-mark.svg" class="app-logo-bug" height="30" alt="" />
+                <span class="app-wordmark">The <span class="bug">Bug</span> Tracker</span>
+            </span>
+            <img src="img/favicon.svg" class="app-logo-mark" height="30" alt="" />
         </a>
         <div class="ms-auto">
             <NotificationMenu />
@@ -49,10 +53,10 @@
             PrimaryLighten = "#46627D",
             PrimaryDarken = "#263747",
             PrimaryContrastText = "#FFFFFF",
-            Secondary = "#FF9416",
-            SecondaryLighten = "#FFA83F",
-            SecondaryDarken = "#E07F06",
-            SecondaryContrastText = "#1E2A35",
+            Secondary = "#2563EB",
+            SecondaryLighten = "#3B82F6",
+            SecondaryDarken = "#1D4ED8",
+            SecondaryContrastText = "#FFFFFF",
             Tertiary = "#1F6F9F",
             TertiaryLighten = "#2B87BF",
             TertiaryDarken = "#17577D",
