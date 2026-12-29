@@ -11,6 +11,10 @@ html {
     height: 100dvh;
 }
 
+:root {
+    --app-footer-height: 5.5rem;
+}
+
 body {
     height: 100%;
 }
@@ -128,6 +132,23 @@ h1:focus {
 
     .app-logo-mark {
         display: block;
+    }
+}
+
+.mud-main-content > main {
+    padding-bottom: calc(var(--app-footer-height) + 0.75rem);
+}
+
+.mud-drawer-fixed.mud-drawer-mini.mud-drawer-clipped-always,
+.mud-drawer-fixed.mud-drawer-persistent:not(.mud-drawer-clipped-never),
+.mud-drawer-fixed.mud-drawer-responsive.mud-drawer-clipped-always,
+.mud-drawer-fixed.mud-drawer-temporary.mud-drawer-clipped-always {
+    height: calc(100% - var(--mud-appbar-height) - var(--app-footer-height));
+}
+
+@media (max-width: 767.98px) {
+    :root {
+        --app-footer-height: 10.5rem;
     }
 }
 
