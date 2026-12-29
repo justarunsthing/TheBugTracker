@@ -2,12 +2,9 @@
     padding: 0.85rem 1rem;
     background-color: var(--mud-palette-appbar-background);
     color: var(--mud-palette-appbar-text);
-    position: fixed;
-    left: 0;
-    right: 0;
+    position: sticky;
     bottom: 0;
-    width: 100%;
-    z-index: 1200;
+    z-index: 5;
 }
 
 .footer-logo {
