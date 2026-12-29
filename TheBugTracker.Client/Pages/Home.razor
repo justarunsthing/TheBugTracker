@@ -7,7 +7,10 @@
 <div id="hero">
     <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-5 d-flex flex-column justify-content-center">
         <div class="text-center">
-            <img src="img/app-logo.svg" id="logo" />
+            <div id="logo" class="hero-brand" role="img" aria-label="The Bug Tracker">
+                <img src="img/bug-mark.svg" alt="" />
+                <span class="app-wordmark">The <span class="bug">Bug</span> Tracker</span>
+            </div>
         </div>
         <div id="cta" class="row g-3 text-light mt-3">
             <div class="col-md-7 text-center text-md-start">
@@ -67,32 +70,6 @@
                     </MudChip>
                 </a>
             }
-        </div>
-    </MudContainer>
-</section>
-<section id="portfolio">
-    <MudContainer MaxWidth="MaxWidth.Medium">
-        <div class="vstack gap-3 align-items-center">
-            <MudText Typo="Typo.h4" GutterBottom>
-                Want to Learn How to Build This?
-            </MudText>
-            <MudText Typo="Typo.body1" GutterBottom>
-                Take your skills to the next level by learning how to build this application
-                from the ground up! Our Full-Stack Blazor course will guide you through the
-                entire development process of building enterprise-grade applications, including
-                this one. Check out
-                <MudLink Href="https://coderfoundry.com" Color="Color.Primary">
-                    coderfoundry.com
-                </MudLink>
-                and start your journey today!
-            </MudText>
-            <img src="img/arunpun-logo.svg" style="max-height: 4rem;" />
-            <MudButton Variant="Variant.Filled"
-                       Color="Color.Secondary"
-                       Size="Size.Large"
-                       Href="https://coderfoundry.com">
-                Learn More
-            </MudButton>
         </div>
     </MudContainer>
 </section>
@@ -280,6 +257,11 @@
             Url: "https://postgresql.org"
         ),
         new Technology(
+            Name: "Neon",
+            Image: "img/logos/neon.svg",
+            Url: "https://neon.com"
+        ),
+        new Technology(
             Name: "WebAssembly",
             Image: "img/logos/wasm-original.svg",
             Url: "https://webassembly.org"
@@ -300,9 +282,9 @@
             Url: "https://mudblazor.com"
         ),
         new Technology(
-            Name: "Railway",
-            Image: "img/logos/railway-original.svg",
-            Url: "https://railway.com"
+            Name: "Render",
+            Image: "img/logos/render.svg",
+            Url: "https://render.com"
         ),
         new Technology(
             Name: "Brevo",

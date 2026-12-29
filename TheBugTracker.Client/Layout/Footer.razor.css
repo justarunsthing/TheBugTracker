@@ -1,4 +1,30 @@
 ﻿footer {
-    padding: 1rem;
-    background-color: var(--mud-palette-gray-lighter);
+    padding: 0.85rem 1rem;
+    background-color: var(--mud-palette-appbar-background);
+    color: var(--mud-palette-appbar-text);
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+}
+
+.footer-logo {
+    display: block;
+    height: 40px;
+    width: auto;
+    margin: 0 auto;
+}
+
+footer ::deep .mud-typography,
+footer ::deep .mud-link {
+    color: var(--mud-palette-appbar-text);
+}
+
+@media (max-width: 767.98px) {
+    footer {
+        padding: 0.6rem 0.75rem;
+    }
+
+    .footer-logo {
+        height: 32px;
+    }
 }

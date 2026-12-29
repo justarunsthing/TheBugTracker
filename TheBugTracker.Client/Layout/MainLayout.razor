@@ -13,8 +13,12 @@
 <MudLayout>
     <MudAppBar Elevation="1">
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" />
-        <a href="/">
-            <img src="img/app-logo.svg" height="30" />
+        <a href="/" class="app-brand" aria-label="The Bug Tracker">
+            <span class="app-logo-full">
+                <img src="img/bug-mark.svg" class="app-logo-bug" height="30" alt="" />
+                <span class="app-wordmark">The <span class="bug">Bug</span> Tracker</span>
+            </span>
+            <img src="img/favicon.svg" class="app-logo-mark" height="30" alt="" />
         </a>
         <div class="ms-auto">
             <NotificationMenu />
@@ -45,25 +49,41 @@
     {
         PaletteLight = new PaletteLight()
         {
-            Primary = "#1976D2",
-            PrimaryLighten = "#3083D6",
-            PrimaryDarken = "#166ABD",
-
-            Secondary = "#FF4081",
-            SecondaryLighten = "#FF538D",
-            SecondaryDarken = "#E53974",
-
-            Tertiary = "#00BFA5",
-            TertiaryLighten = "#19C5AE",
-            TertiaryDarken = "#00AB94",
-
-            AppbarBackground = "#1976D2",
-            Background = "#F8FAFC",
+            Primary = "#34495E",
+            PrimaryLighten = "#46627D",
+            PrimaryDarken = "#263747",
+            PrimaryContrastText = "#FFFFFF",
+            Secondary = "#2563EB",
+            SecondaryLighten = "#3B82F6",
+            SecondaryDarken = "#1D4ED8",
+            SecondaryContrastText = "#FFFFFF",
+            Tertiary = "#1F6F9F",
+            TertiaryLighten = "#2B87BF",
+            TertiaryDarken = "#17577D",
+            TertiaryContrastText = "#FFFFFF",
+            Info = "#2563A8",
+            Success = "#2E7D4F",
+            Warning = "#8A6A00",
+            Error = "#C22F3D",
+            Dark = "#1E2A35",
+            AppbarBackground = "#2C3E50",
+            AppbarText = "#FFFFFF",
+            Background = "#F5F7F9",
             Surface = "#FFFFFF",
             DrawerBackground = "#FFFFFF",
-            TextPrimary = "#263238",
-            TextSecondary = "#546E7A"
-        }
+            DrawerText = "#34424F",
+            DrawerIcon = "#34495E",
+            TextPrimary = "#1E2A35",
+            TextSecondary = "#55677A",
+            LinesDefault = "#DEE4EA",
+            TableLines = "#DEE4EA"
+        },
+        Typography = new Typography()
+        {
+            Default = new DefaultTypography { FontFamily = ["Figtree", "Roboto", "sans-serif"] },
+            Button = new ButtonTypography { TextTransform = "none", FontWeight = "600" }
+        },
+        LayoutProperties = new LayoutProperties() { DefaultBorderRadius = "10px" }
     };
 
     void DrawerToggle()
