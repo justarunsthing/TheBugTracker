@@ -1,5 +1,6 @@
 ﻿@page "/"
 @layout TheBugTracker.Client.Layout.StaticLayout
+@inject NavigationManager Nav
 
 <PageTitle>Home | The Bug Tracker</PageTitle>
 
@@ -252,6 +253,9 @@
 </section>
 
 @code {
+    [CascadingParameter]
+    public Task<AuthenticationState>? AuthStateTask { get; set; }
+
     private record Technology(string Name, string Image, string Url);
     private static List<Technology> technologies = new()
     {
@@ -284,7 +288,7 @@
             Name: "SignalR",
             Image: "img/logos/icon-tech-signalR.webp",
             Url: "https://dotnet.microsoft.com/en-us/apps/aspnet/signalr"
-        ),        
+        ),
         new Technology(
             Name: "Bootstrap",
             Image: "img/logos/bootstrap-original.svg",
@@ -316,4 +320,17 @@
             Url: "https://scalar.com"
         )
     };
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (AuthStateTask is not null)
+        {
+            AuthenticationState authState = await AuthStateTask;
+
+            if (authState.User.Identity?.IsAuthenticated == true)
+            {
+                Nav.NavigateTo("dashboard");
+            }
+        }
+    }
 }
