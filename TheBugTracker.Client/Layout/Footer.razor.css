@@ -4,7 +4,8 @@
     color: var(--mud-palette-appbar-text);
     position: sticky;
     bottom: 0;
-    z-index: 5;
+    /* Above ApexCharts toolbar (z-index: 11) so zoom/pan controls cannot paint over the footer. */
+    z-index: 20;
 }
 
 .footer-logo {

@@ -131,6 +131,11 @@ h1:focus {
     }
 }
 
+/* Keep ApexCharts toolbar/tooltips inside the chart instead of stacking over the sticky footer. */
+.apexcharts-canvas {
+    isolation: isolate;
+}
+
 /* Face lift */
 .mud-drawer .mud-nav-link { margin: 2px 8px; width: calc(100% - 16px); border-radius: 8px; }
 .mud-drawer .mud-nav-link.active:not(.mud-nav-link-disabled) { background-color: #E8EDF2; color: #263747; font-weight: 700; box-shadow: inset 3px 0 0 #FF5252; }
