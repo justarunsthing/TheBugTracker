@@ -32,6 +32,28 @@
         <script src="@Assets["_framework/blazor.web.js"]"></script>
         <script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script>
         <script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
+        <script>
+            window.submitLogout = async function () {
+                const form = document.getElementById("logoutForm");
+                if (!form) return;
+
+                if (!form.querySelector('input[name="__RequestVerificationToken"]')) {
+                    const response = await fetch("/Account/AntiforgeryToken", { credentials: "same-origin" });
+                    if (!response.ok) return;
+
+                    const data = await response.json();
+                    if (!data.requestToken) return;
+
+                    const input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = "__RequestVerificationToken";
+                    input.value = data.requestToken;
+                    form.appendChild(input);
+                }
+
+                form.submit();
+            };
+        </script>
     </body>
 </html>
 

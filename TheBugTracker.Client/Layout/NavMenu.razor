@@ -59,13 +59,13 @@
                 <MudNavLink Href="/account/manage" Icon="@Icons.Material.Filled.Person">
                     @UserInfoHelper.GetUserInfo(context)?.FullName
                 </MudNavLink>
-                <MudNavLink UserAttributes="@(new() { ["onclick"] = "logoutForm.submit()" })"
+                <MudNavLink UserAttributes="@(new() { ["onclick"] = "submitLogout()" })"
                             ActiveClass=""
                             Icon="@Icons.Material.Filled.Logout">
                     Logout
                 </MudNavLink>
 
-                <form id="logoutForm" class="d-none" action="Account/Logout" method="post">
+                <form id="logoutForm" class="d-none" action="/Account/Logout" method="post">
                     <AntiforgeryToken />
                     <input type="hidden" name="ReturnUrl" value="@currentUrl" />
                 </form>

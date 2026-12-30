@@ -41,6 +41,12 @@ namespace Microsoft.AspNetCore.Routing
                 return TypedResults.Challenge(properties, [provider]);
             });
 
+            accountGroup.MapGet("/AntiforgeryToken", (HttpContext context, [FromServices] IAntiforgery antiforgery) =>
+            {
+                AntiforgeryTokenSet tokens = antiforgery.GetAndStoreTokens(context);
+                return TypedResults.Ok(new { requestToken = tokens.RequestToken });
+            });
+
             accountGroup.MapPost("/Logout", async (
                 ClaimsPrincipal user,
                 [FromServices] SignInManager<ApplicationUser> signInManager,
